@@ -1,0 +1,17 @@
+# A proposal waiting for the user's approval (`alankara approve test-badge`). Until then it is in nothing that ships.
+status = "draft"
+proposed_by = "an AI agent (remote MCP)"
+proposed_at = "2026-12-19T20:34:06.449Z"
+name = "test-badge"
+title = "Test badge"
+purpose = "A throwaway proposal to test the remote MCP end to end; close without merging."
+since = ""
+files = ["test-badge.js", "test-badge.css", "test-badge.mjs"]
+play = "demo.html"
+markup = "<span class=\"ak-badge\">New</span>"
+contract = "Markup: <span class=\"ak-badge\">text</span>. No API. Test only."
+usage = ""
+api = ""
+accessibility = ""
+reduced_motion = ""
+no_script = ""
