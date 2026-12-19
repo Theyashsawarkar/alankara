@@ -141,3 +141,7 @@ options = [["full", "Full"], ["reduce", "Reduced"]]
 [[changes]]
 version = "v0.1.0"
 text = "The first dock: the portfolio's gliding lens and travelling capsule, Home as a place (the capsule fades there and travels from it), Home's current look equal to its hover look, a circular logo, page glides on one-page sites, and setCurrent() for page-transition sites."
+
+[[changes]]
+version = "v0.1.1"
+text = "The capsule is the nav's last child, so a site's own nav.querySelector(\".brand\") or (\".tabs\") finds the real home link and tab row, never their copies inside the capsule."

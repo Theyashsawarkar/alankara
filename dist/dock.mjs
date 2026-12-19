@@ -1,4 +1,4 @@
-/*! Alaṅkāra v0.1.0 · dock · MIT · https://alankara.theyashsawarkar.dev
+/*! Alaṅkāra v0.1.1 · dock · MIT · https://alankara.theyashsawarkar.dev
     A pinned copy: change it in the library (https://github.com/Theyashsawarkar/alankara), release, then `alankara sync`. */
 import "./dock.js";
 const A = globalThis.Alankara;

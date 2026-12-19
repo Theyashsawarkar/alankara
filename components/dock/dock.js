@@ -86,7 +86,9 @@
         ["href", "aria-label", "aria-current"].forEach((k) => homeInk.removeAttribute(k)); homeInk.tabIndex = -1;
         pillEl.append(homeInk);
       }
-      nav.prepend(pillEl); nav.classList.add("js-pill");
+      // last in the nav, so a site's own nav.querySelector(".tabs"), (".home") or (".brand") still finds the real ones,
+      // never the copies inside the capsule (it floats above them by its z-index, wherever it sits)
+      nav.append(pillEl); nav.classList.add("js-pill");
       kick(600);
       nav.addEventListener("transitionrun", () => kick());
       addEventListener("resize", () => { at = null; kick(300); });

@@ -56,17 +56,24 @@ async function hoverOn(pg, sel) { const c = await center(pg, sel); await pg.mous
 async function record(pg) {
   await pg.evaluate(() => { window.__rec = []; window.__on = true; const nav = document.querySelector("nav.dock");
     const tick = () => { const p = nav.querySelector(".dock-pill"), n = nav.getBoundingClientRect();
-      if (p) { const r = p.getBoundingClientRect(); window.__rec.push({ x: r.left - n.left, w: r.width, o: +getComputedStyle(p).opacity, y: scrollY }); }
+      if (p) { const r = p.getBoundingClientRect(); window.__rec.push({ x: r.left - n.left, w: r.width, o: +getComputedStyle(p).opacity, y: scrollY, t: performance.now() }); }
       if (window.__on) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 }
 const stop = (pg) => pg.evaluate(() => { window.__on = false; return window.__rec; });
 const relX = (pg, sel) => pg.$eval(sel, (e) => { const n = e.closest("nav.dock").getBoundingClientRect(), r = e.getBoundingClientRect(); return r.left - n.left; });
 
 // A recording of the capsule going from `from` (an x, or null when it starts on Home invisible) to `to`.
+travel.stalls = [];
 function travel(rec, fromX, toX, { fadeIn = false, fadeOut = false } = {}) {
   const bad = [], vis = rec.filter((r) => r.o > 0.3), span = Math.abs(toX - fromX);
   if (!rec.length) return ["no frames recorded"];
-  for (let i = 1; i < rec.length; i++) if (rec[i].o > 0.3 && rec[i - 1].o > 0.3 && Math.abs(rec[i].x - rec[i - 1].x) > Math.max(80, span * 0.35)) bad.push(`jumped ${Math.round(rec[i].x - rec[i - 1].x)} px in one frame while visible`);
+  // a jump: a big step in a normal frame. A big step after a stalled frame (the browser busy, e.g. swapping the page)
+  // is the spring catching up on the time it missed, and is reported as a stall instead
+  for (let i = 1; i < rec.length; i++) if (rec[i].o > 0.3 && rec[i - 1].o > 0.3 && Math.abs(rec[i].x - rec[i - 1].x) > Math.max(80, span * 0.35)) {
+    const gap = rec[i].t - rec[i - 1].t;
+    if (gap > 50) travel.stalls.push(`${Math.round(rec[i].x - rec[i - 1].x)} px after a ${Math.round(gap)} ms frame`);
+    else bad.push(`jumped ${Math.round(rec[i].x - rec[i - 1].x)} px in one ${Math.round(gap)} ms frame while visible`);
+  }
   if (fadeIn) {   // leaving Home: it must first be seen near Home, not at the goal
     const first = vis[0];
     if (!first) bad.push("never became visible");
@@ -179,9 +186,13 @@ async function pages(pg, kind) {
   const own = await pg.$$eval(TABS, (as) => as.map((a, i) => (new URL(a.href, location.href).origin === location.origin ? i + 1 : 0)).filter(Boolean));
   if (own.length < 2) return [`skip ${kind}: fewer than two tabs on this site`];
   await pg.evaluate(() => { window.__marker = 1; });
-  const a = own[Math.min(1, own.length - 1)], z = own[own.length - 1];
-  const steps = [[`${TABS}:nth-of-type(${a})`, `Home -> tab ${a}`, { fadeIn: true }], [`${TABS}:nth-of-type(${z})`, `tab ${a} -> tab ${z}`, {}], [HOME, `tab ${z} -> Home`, { fadeOut: true }]];
-  let fromX = await relX(pg, HOME);
+  // where the capsule starts: Home (invisible there, so it must fade in on the way) or the page's own tab
+  const start = await pg.evaluate(() => { const on = document.querySelector("nav.dock .tabs:not(.pill-ink) a.on");
+    return on ? [...document.querySelectorAll("nav.dock .tabs:not(.pill-ink) a")].indexOf(on) + 1 : 0; });
+  const a = own.find((i) => i !== start && i !== own[own.length - 1]) || own[0], z = own[own.length - 1];
+  const from = start ? `tab ${start}` : "Home";
+  const steps = [[`${TABS}:nth-of-type(${a})`, `${from} -> tab ${a}`, start ? {} : { fadeIn: true }], [`${TABS}:nth-of-type(${z})`, `tab ${a} -> tab ${z}`, {}], [HOME, `tab ${z} -> Home`, { fadeOut: true }]];
+  let fromX = await relX(pg, start ? `${TABS}:nth-of-type(${start})` : HOME);
   for (const [sel, name, opt] of steps) {
     await record(pg);
     const c = await center(pg, sel); await pg.mouse.click(c.x, c.y); await away(pg); await pg.waitForTimeout(3000);
@@ -201,7 +212,7 @@ async function fallbacks(browser, kind, url, mode) {
   const out = [];
   const drawn = (pg) => pg.evaluate(() => { const on = document.querySelector("nav.dock .tabs a.on"), h = document.querySelector("nav.dock .home.on, nav.dock .brand.on, nav.dock .ak-home.on");
     if (on) return { what: "tab", bg: getComputedStyle(on).backgroundColor };
-    if (h) return { what: "home", bg: getComputedStyle(h, "::before").opacity };
+    if (h) { const b = getComputedStyle(h, "::before"); return { what: "home", bg: b.content === "none" || b.content === "normal" ? 0 : b.opacity }; }
     return { what: "none" }; });
   const near = (d) => (d.what === "tab" ? /rgb\(24[0-9], 24[0-9], 24[0-9]\)/.test(d.bg) : d.what === "home" ? +d.bg > 0.99 : false);
   const rm = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } }), p1 = await rm.newPage();
@@ -246,6 +257,8 @@ async function run(pw, kind, url) {
     out.push(...((mode === "sections" ? await sections(pg, kind) : await pages(pg, kind)) || []));
     if (errors.length) out.push(`FAIL ${kind}: page errors: ${errors.join(" | ")}`);
     out.push(...(await fallbacks(b, kind, url, mode)));
+    if (travel.stalls.length) out.push(`note ${kind}: the browser stalled while the capsule moved (${travel.stalls.join("; ")}): the spring caught up, it didn't jump`);
+    travel.stalls = [];
   } finally { await b.close(); }
   return out;
 }

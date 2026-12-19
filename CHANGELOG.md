@@ -2,6 +2,13 @@
 
 Newest first. Releases are tags (`vX.Y.Z`).
 
+## v0.1.1 -- 2026-12-19
+
+- **A site's own `nav.querySelector(".brand")` found the logo's copy inside the capsule.** The capsule was the nav's
+  first child, so the portfolio's test (and any code asking the nav for its home link or tab row) got the copy, not
+  the real one. The capsule is now the nav's last child; it still floats above the tabs by its z-index, so nothing
+  looks different.
+
 ## v0.1.0 -- 2026-12-19
 
 The first release: the library, and its first component.
