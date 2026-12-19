@@ -3,7 +3,7 @@
 details in site.toml. Every site of the family is the same page as Vayu's own (vayu.theyashsawarkar.dev): its
 home.css, home.js and fonts are copied in at build time (from ~/dotfiles/assets, else the live site), so they all
 look exactly alike and follow Vayu when it changes. The dock is Alaṅkāra's (alankara.theyashsawarkar.dev): the kit's
-pinned copy (assets/alankara/: dock.css, dock.js and its stamp) comes along with it.
+pinned copy (assets/alankara/: the whole release with its stamp, so `alankara sync --check` can vouch for it) comes along.
 
     python3 scripts/build-site.py           # write docs/
     python3 scripts/build-site.py --check   # exit 1 if this site's own pages would change (CI)
@@ -223,7 +223,7 @@ KIT_LOCAL = os.path.expanduser(os.environ.get("VAYU_SITE_KIT", "~/dotfiles/asset
 KIT_URL = "https://vayu.theyashsawarkar.dev/assets/"
 KIT_FILES = ["home.css", "home.js", "fonts/inter.woff2", "fonts/jetbrains-mono-latin.woff2",
              "fonts/instrument-serif-italic.woff2", "tour/backdrop.webp",
-             "alankara/dock.css", "alankara/dock.js", "alankara/alankara.json"]
+             "alankara/dock.css", "alankara/dock.js", "alankara/dock.mjs", "alankara/alankara.json"]
 TIRO_URL = "https://github.com/google/fonts/raw/main/ofl/tirodevanagarisanskrit/TiroDevanagariSanskrit-Regular.ttf"
 CACHE = os.path.expanduser("~/.cache/vayu-site")
 
@@ -621,7 +621,8 @@ def adr_meta(md):
 # ===================================================================== build
 KIT_OUT = {"assets/home.css", "assets/home.js", "assets/fonts/inter.woff2", "assets/fonts/jetbrains-mono-latin.woff2",
            "assets/fonts/instrument-serif-italic.woff2", "assets/fonts/tiro-vayu.woff2", "assets/tour/backdrop.webp",
-           "assets/alankara/dock.css", "assets/alankara/dock.js", "assets/alankara/alankara.json"}
+           "assets/alankara/dock.css", "assets/alankara/dock.js", "assets/alankara/dock.mjs",
+           "assets/alankara/alankara.json"}
 
 
 def build():

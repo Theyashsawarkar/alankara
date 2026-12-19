@@ -1,11 +1,11 @@
 {
  "library": "alankara",
- "version": "v0.1.0",
+ "version": "v0.1.1",
  "source": "https://github.com/Theyashsawarkar/alankara",
  "site": "https://alankara.theyashsawarkar.dev",
  "files": {
-  "dock.css": "692b065cf1ba75ac14a07fcac9864a9f429a73b10745ca742b53889e70d2be76",
-  "dock.js": "8aeea2fc4f677758cab9db4de27115b8c1c44c213c631b9f2bd134a2dc6d1a0f",
-  "dock.mjs": "db1feda520972024cb47ede8b8a4c3c351c181c14c80ed427aa90df951b5ffbd"
+  "dock.css": "c3e3a7670c11eee1bfd6a6812711a4eb2b3c6f2c77bc9012ff3f08ed759b2f24",
+  "dock.js": "c7e8c271e79509844c090200ad1a4143d9559d1e47d1e499ae91ce5fe6648faa",
+  "dock.mjs": "e3bad38d14017927e36b678ea84b061845e0593ab9be9af64de9ed56aa849984"
  }
 }

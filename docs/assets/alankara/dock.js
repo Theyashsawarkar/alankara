@@ -1,4 +1,4 @@
-/*! Alaṅkāra v0.1.0 · dock · MIT · https://alankara.theyashsawarkar.dev
+/*! Alaṅkāra v0.1.1 · dock · MIT · https://alankara.theyashsawarkar.dev
     A pinned copy: change it in the library (https://github.com/Theyashsawarkar/alankara), release, then `alankara sync`. */
 /* Alaṅkāra core: what every component shares. One frame clock, the gliding lens and the page glide.
    Framework-free and dependency-free. It runs as a plain script and inside an ES module alike (strict mode, no
@@ -8,7 +8,7 @@
   const A = (G.Alankara = G.Alankara || {});
   if (A.core) return;
   A.core = true;
-  A.version = "0.1.0";
+  A.version = "0.1.1";
 
   const mq = (q) => typeof matchMedia === "function" && matchMedia(q).matches;
   /* Reduced motion: the reader's setting, or the site's own switch (<html data-ak-motion="reduce">) */
@@ -172,7 +172,9 @@
         ["href", "aria-label", "aria-current"].forEach((k) => homeInk.removeAttribute(k)); homeInk.tabIndex = -1;
         pillEl.append(homeInk);
       }
-      nav.prepend(pillEl); nav.classList.add("js-pill");
+      // last in the nav, so a site's own nav.querySelector(".tabs"), (".home") or (".brand") still finds the real ones,
+      // never the copies inside the capsule (it floats above them by its z-index, wherever it sits)
+      nav.append(pillEl); nav.classList.add("js-pill");
       kick(600);
       nav.addEventListener("transitionrun", () => kick());
       addEventListener("resize", () => { at = null; kick(300); });
