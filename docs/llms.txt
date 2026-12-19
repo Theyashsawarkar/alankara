@@ -14,7 +14,7 @@ How an agent should use it:
 
 ## MCP
 
-- Remote (streamable HTTP): https://alankara-mcp.theyashsawarkar.dev/mcp (not deployed yet)
+- Remote (streamable HTTP): https://alankara-mcp.theyashsawarkar.dev/mcp
 - Local (stdio): `alankara mcp` from a checkout of the repo
 - Tools: list_components, get_component(name, version?), get_usage(name); propose_component(...) to propose a new one (a draft the user approves; remotely it needs a bearer token), list_proposals (local)
 

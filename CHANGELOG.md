@@ -2,6 +2,10 @@
 
 Newest first. Releases are tags (`vX.Y.Z`).
 
+## Unreleased
+
+- **The remote MCP is live** at https://alankara-mcp.theyashsawarkar.dev/mcp (the Worker in `worker/`, on Cloudflare): any agent can list and fetch the components; proposing one needs a token and opens a draft pull request here, which only the user merges. `llms.txt` says so (`REMOTE_LIVE`). The Worker's route moved above `[vars]` in `wrangler.toml` (under it, it was read as a variable).
+
 ## v0.1.1 -- 2026-12-19
 
 - **A site's own `nav.querySelector(".brand")` found the logo's copy inside the capsule.** The capsule was the nav's
