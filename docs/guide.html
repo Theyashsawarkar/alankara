@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The guide · alankara</title>
+<meta name="description" content="Our own UI/UX components, framework-free: plain JS and CSS that move like water, copied into each site as a pinned release.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="The guide · alankara">
+<meta property="og:description" content="Our own UI/UX components, framework-free: plain JS and CSS that move like water, copied into each site as a pinned release.">
+<meta property="og:image" content="https://alankara.theyashsawarkar.dev/assets/tour/poster.webp">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tiro-vayu.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* the page waits, hidden, for its fonts (home.js then adds "ready"); if that never comes, show it anyway */
+document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("ready")},2500)</script>
+<link rel="stylesheet" href="assets/alankara/dock.css">
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/alankara/dock.js" defer></script>
+<script src="assets/home.js" defer></script>
+</head>
+<body id="top">
+<canvas class="breeze" aria-hidden="true"></canvas>
+<header class="doc-head wrap">
+  <a class="brand" href="index.html" aria-label="alankara, home"><img class="logo tile" src="assets/logo.svg" alt="" width="56" height="56"><span aria-hidden="true">alankara</span></a>
+  <h1>The guide</h1>
+  <p class="sub">Our own UI/UX components, framework-free: plain JS and CSS that move like water, copied into each site as a pinned release.</p>
+</header>
+<main class="doc wrap">
+  <nav class="toc glass" aria-label="On this page"><p>On this page</p><a href="#features" class="l2">Features</a><a href="#install" class="l2">Install</a><a href="#requirements" class="l3">Requirements</a><a href="#usage" class="l2">Usage</a><a href="#components" class="l2">Components</a><a href="#the-dock" class="l3">The dock</a><a href="#for-ai-agents" class="l2">For AI agents</a><a href="#configuration" class="l2">Configuration</a><a href="#development" class="l2">Development</a><a href="#license" class="l2">License</a></nav>
+  <article class="prose"><p><strong>Alaṅkāra</strong> (अलंकार) means <em>ornament</em>: in Sanskrit poetics, the figures that make a poem beautiful. Here it is our own UI/UX component library: framework-free JS and CSS that every one of our sites copies in, starting with the dock.</p>
+<p align="center">
+  <b>Our own UI/UX components, framework-free: plain JS and CSS that move like water, copied into each site as a pinned release.</b>
+</p>
+<h2 id="features"><a class="anchor" href="#features">#</a>Features</h2>
+<ul><li><strong>The dock:</strong> the floating bottom navbar of theyashsawarkar.dev, now shared: icon tabs whose names open to their exact width, a tinted glass lens that glides under the pointer, and a near-white capsule that always travels to where you are, Home included.</li><li><strong>Framework-free:</strong> one JS file (a plain script that also works inside an ES module) and one CSS file per component, no dependencies, no build step in your site.</li><li><strong>Pinned copies:</strong> <code>alankara sync</code> copies one released version into a site with a stamp; <code>--check</code> fails CI when the copy isn't exactly a release.</li><li><strong>The same everywhere:</strong> standard JS and CSS only, tested in Chromium and Firefox; motion is <code>cubic-bezier(.65,0,.35,1)</code> over 1 s.</li><li><strong>Reduced motion and no script:</strong> nothing moves with reduced motion, and without the script the current place is still drawn.</li><li><strong>For agents:</strong> an MCP server (local over stdio, remote over HTTP) and a static catalogue (<code>components.json</code>, <code>llms.txt</code>); agents can also propose new components, which wait for your approval.</li><li><strong>A gallery:</strong> every component live on the site, with switches for its options, its code with copy buttons, and its changelog.</li></ul>
+<h2 id="install"><a class="anchor" href="#install">#</a>Install</h2>
+<p>Clone the library once; it is the command that copies releases into your sites.</p>
+<pre class="code" data-lang="sh"><code>git clone https://github.com/Theyashsawarkar/alankara ~/personal/alankara
+ln -s ~/personal/alankara/bin/alankara ~/.local/bin/alankara</code></pre>
+<h3 id="requirements"><a class="anchor" href="#requirements">#</a>Requirements</h3>
+<ul><li>Python 3.11 or newer (standard library only)</li><li>git (releases are tags)</li><li>For the tests: Node 18+ and Playwright (<code>tests/dock-check.cjs</code> installs it on first use when it can't find one)</li></ul>
+<h2 id="usage"><a class="anchor" href="#usage">#</a>Usage</h2>
+<p>Copy the newest release into a site, then load its files:</p>
+<pre class="code" data-lang="sh"><code>alankara sync ~/personal/my-site --to assets/alankara            # the newest release
+alankara sync ~/personal/my-site --to assets/alankara --version v0.1.0
+alankara sync ~/personal/my-site --to assets/alankara --check    # in CI: exit 1 unless it&#x27;s exactly a release</code></pre>
+<pre class="code" data-lang="html"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/alankara/dock.css&quot;&gt;   &lt;!-- before your own stylesheet --&gt;
+&lt;script src=&quot;assets/alankara/dock.js&quot; defer&gt;&lt;/script&gt;
+&lt;script&gt;addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; Alankara.dock(document.querySelector(&quot;nav.dock&quot;), { mode: &quot;sections&quot; }))&lt;/script&gt;</code></pre>
+<p>The copy is never edited: change the library, release, sync again (<a href="adr/0002-pinned-copies.html">ADR 2</a>).</p>
+<p>Every command:</p>
+<div class="table"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>alankara sync &lt;site&gt; [--to DIR] [--version vX.Y.Z]</code></td><td>Copy a release into <code>&lt;site&gt;/DIR</code> (default <code>assets/alankara</code>) with its stamp <code>alankara.json</code></td></tr><tr><td><code>alankara sync &lt;site&gt; [--to DIR] --check</code></td><td>Exit 1 unless the copy is exactly a released version</td></tr><tr><td><code>alankara build [--check]</code></td><td>Write <code>dist/</code> from <code>components/</code></td></tr><tr><td><code>alankara list</code></td><td>Components and their releases</td></tr><tr><td><code>alankara proposals</code></td><td>Components agents proposed, waiting for you</td></tr><tr><td><code>alankara approve &lt;name&gt;</code></td><td>Take a proposal into the library (yours alone; no tool can)</td></tr><tr><td><code>alankara mcp</code></td><td>The MCP server on stdio</td></tr></tbody></table></div>
+<h2 id="components"><a class="anchor" href="#components">#</a>Components</h2>
+<h3 id="the-dock"><a class="anchor" href="#the-dock">#</a>The dock</h3>
+<p align="center"><img alt="The dock: the near-white capsule on Ideas, the gliding lens on Docs" src="assets/screenshots/dock.png" width="400"></p>
+<p><code>nav.dock</code> holds the home link and a <code>.tabs</code> row; each tab is an <code>a</code> with an icon (<code>.ic</code>) and a name (<code>.lb</code>). The place you're on is <code>class=&quot;on&quot;</code> in the HTML.</p>
+<pre class="code" data-lang="html"><code>&lt;nav class=&quot;dock&quot; aria-label=&quot;Pages&quot;&gt;
+  &lt;a class=&quot;home on&quot; href=&quot;/&quot; aria-label=&quot;Site name, home&quot;&gt;&lt;img src=&quot;/logo.svg&quot; alt=&quot;&quot; width=&quot;34&quot; height=&quot;34&quot;&gt;&lt;/a&gt;
+  &lt;div class=&quot;tabs&quot;&gt;
+    &lt;a href=&quot;#tour&quot;&gt;&lt;svg class=&quot;ic&quot; ...&gt;&lt;/svg&gt;&lt;span class=&quot;lb&quot;&gt;Tour&lt;/span&gt;&lt;/a&gt;
+    &lt;a href=&quot;#docs&quot;&gt;&lt;svg class=&quot;ic&quot; ...&gt;&lt;/svg&gt;&lt;span class=&quot;lb&quot;&gt;Docs&lt;/span&gt;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+<pre class="code" data-lang="js"><code>const d = Alankara.dock(nav, { mode: &quot;sections&quot; | &quot;pages&quot;, home: &quot;.home&quot;, tabs: &quot;.tabs a&quot; });
+d.setCurrent(el);   // the capsule travels to el (a tab, the home link, or null)
+d.itemFor(path);    // the home link or tab for a path, for a router
+d.refresh();        // measure again after the tabs change</code></pre>
+<ul><li><strong>One-page sites</strong> (<code>mode: &quot;sections&quot;</code>): the section on screen is current, and the top of the page is Home. A click glides the page (slow in, slow out, paced by distance; your wheel, touch or keys stop it) while the capsule goes straight to the clicked tab, then the hash is set. <code>index.html#top</code> and <code>/</code> are the same page.</li><li><strong>Multi-page sites</strong> (<code>mode: &quot;pages&quot;</code>): your router calls <code>setCurrent()</code> when it changes page.</li><li><strong>Home is a place:</strong> arriving there the capsule fades out (three times quicker than it travels); leaving, it fades in on the way. Home's current look is its hover look, the lens's glass, and the logo is always round.</li><li><strong>Reduced motion:</strong> no lens, no travelling; the current tab is drawn near-white and clicks jump.</li><li><strong>No script:</strong> the tab marked <code>.on</code> is a near-white tab; Home marked <code>.on</code> wears its glass.</li></ul>
+<p>As an ES module: <code>import { dock } from &quot;./assets/alankara/dock.mjs&quot;</code>. Also on <code>Alankara</code>: <code>glide()</code> (the lens, for your own button groups), <code>glideTo(y)</code> (the page glide), <code>stopGlide()</code>, <code>frame()</code>, <code>version</code>.</p>
+<p>The next component is the portfolio's reach stack (round glass link buttons whose names open on hover); it will use the same core (<code>components/core/core.js</code>) and the same API style.</p>
+<h2 id="for-ai-agents"><a class="anchor" href="#for-ai-agents">#</a>For AI agents</h2>
+<p>Agents get components three ways (<a href="adr/0003-agents-get-components-three-ways.html">ADR 3</a>):</p>
+<ul><li><strong>Local MCP (stdio):</strong> <code>alankara mcp</code>. Tools: <code>list_components</code>, <code>get_component(name, version?)</code> (the files, markup contract, usage, API, theming, accessibility and reduced-motion notes), <code>get_usage(name)</code> (the <code>alankara sync</code> command and the pinned-copy rule), <code>propose_component(...)</code> and <code>list_proposals</code>.</li><li><strong>Static catalogue:</strong> <code>https://alankara.theyashsawarkar.dev/components.json</code> and <code>/llms.txt</code>, generated from the same manifests (<code>components/*/component.toml</code>) the MCP reads.</li><li><strong>Remote MCP (streamable HTTP):</strong> the Cloudflare Worker in <code>worker/</code> (not deployed yet; see its README), reading the published <code>components.json</code>.</li></ul>
+<p><strong>Proposals</strong> (<a href="adr/0004-uploads-are-proposals.html">ADR 4</a>): <code>propose_component</code> checks a component (a slug name, size caps, no network fetches, no <code>eval</code>, rounded corners, reduced-motion support, no secrets or private data). Locally it becomes a draft in <code>components/&lt;name&gt;/</code> (<code>status = &quot;draft&quot;</code>), smoke-tested in a headless browser, left out of <code>dist/</code>, releases, the catalogue and the site. Remotely it becomes a draft pull request. Only you approve: <code>alankara approve &lt;name&gt;</code>.</p>
+<h2 id="configuration"><a class="anchor" href="#configuration">#</a>Configuration</h2>
+<p>Theme the dock with custom properties on <code>nav.dock</code> (in your own stylesheet, loaded after <code>dock.css</code>):</p>
+<div class="table"><table><thead><tr><th>Property</th><th>Sets</th><th>Default</th></tr></thead><tbody><tr><td><code>--ak-curve</code></td><td>every move and colour's curve</td><td><code>cubic-bezier(.65,0,.35,1)</code></td></tr><tr><td><code>--ak-t</code> / <code>--ak-t-colour</code></td><td>a move / a colour</td><td><code>1s</code> / <code>.8s</code></td></tr><tr><td><code>--ak-ink</code></td><td>the capsule, a hovered name</td><td><code>#f4f4f2</code></td></tr><tr><td><code>--ak-ink-dim</code></td><td>a tab at rest</td><td><code>rgba(244,244,242,.72)</code></td></tr><tr><td><code>--ak-on-ink</code></td><td>a name on the capsule</td><td><code>#0b0b0d</code></td></tr><tr><td><code>--ak-lens</code></td><td>the lens's tint, Home's glass</td><td><code>#f4f4f2</code></td></tr><tr><td><code>--ak-surface</code>, <code>--ak-rim</code>, <code>--ak-blur</code>, <code>--ak-shadow</code></td><td>the dock's glass</td><td>graphite glass</td></tr><tr><td><code>--ak-size</code> / <code>--ak-logo</code></td><td>a tab's height / the logo</td><td><code>44px</code> / <code>34px</code></td></tr><tr><td><code>--ak-bottom</code> / <code>--ak-z</code></td><td>its place</td><td><code>18px</code> / <code>60</code></td></tr></tbody></table></div>
+<p>A site's own motion switch: <code>&lt;html data-ak-motion=&quot;reduce&quot;&gt;</code> stops every move, like the reader's setting.</p>
+<h2 id="development"><a class="anchor" href="#development">#</a>Development</h2>
+<pre class="code" data-lang="sh"><code>bin/alankara build                       # dist/ from components/ (commit both)
+python3 -m unittest discover -s tests    # the CLI, the MCP, proposals, the catalogue
+node --test tests/worker.test.mjs        # the remote MCP&#x27;s handler, GitHub mocked
+python3 -m http.server 8811 &amp;            # then, one browser at a time:
+node tests/dock-check.cjs --browser chromium http://127.0.0.1:8811/demo/dock.html http://127.0.0.1:8811/demo/dock-pages.html
+node tests/dock-check.cjs --browser firefox  http://127.0.0.1:8811/demo/dock.html http://127.0.0.1:8811/demo/dock-pages.html
+node tests/gallery-check.cjs http://127.0.0.1:8811/docs/gallery.html
+python3 scripts/build-site.py            # the site (docs/), after a release</code></pre>
+<p>WebKit (Safari) can't run under Playwright on Arch; run it in CI or the <code>mcr.microsoft.com/playwright</code> image.</p>
+<p>Releasing: bump <code>VERSION</code> (<code>alankara/__init__.py</code>), add a <code>## vX.Y.Z</code> CHANGELOG section, <code>alankara build</code>, commit, tag <code>vX.Y.Z</code>, rebuild the site. A component's own <code>[[changes]]</code> (its manifest) feed the gallery.</p>
+<h2 id="license"><a class="anchor" href="#license">#</a>License</h2>
+<p><a href="https://github.com/Theyashsawarkar/alankara/blob/main/LICENSE">MIT</a></p></article>
+</main>
+<footer class="signoff">
+  <p class="sig">— Yash</p>
+  <p class="note">Thanks for looking. alankara is one of the tools I use every day in Vayu, and it's free and open source: use it on its own, or with the whole desktop.</p>
+  <div class="row">
+    <span class="small">© 2026 · <a href="https://theyashsawarkar.dev/">Yash Sawarkar</a> · part of <a href="https://vayu.theyashsawarkar.dev/">Vayu</a> · MIT licence</span>
+    <nav class="links" aria-label="Project">
+      <a class="fl gh" href="https://github.com/Theyashsawarkar/alankara" aria-label="GitHub"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span class="lb" aria-hidden="true"><span class="t">GitHub</span></span></a>
+      <a class="fl rel" href="https://github.com/Theyashsawarkar/alankara/releases" aria-label="Releases"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.2 7.2a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.2-7.2a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Releases</span></span></a>
+      <a class="fl bug" href="https://github.com/Theyashsawarkar/alankara/issues" aria-label="Report a problem"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6.5V5a4 4 0 0 1 8 0v1.5"/><rect x="6" y="6.5" width="12" height="13" rx="6"/><path d="M12 11v8.5M3 12h3M18 12h3M4 7l2.5 1.5M20 7l-2.5 1.5M4 18l2.5-1.5M20 18l-2.5-1.5"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Report a problem</span></span></a>
+    </nav>
+  </div>
+</footer>
+<nav class="dock" aria-label="Sections">
+  <a class="home" href="index.html#top" aria-label="alankara, to the top"><img src="assets/logo.svg" alt="" width="34" height="34"></a>
+  <div class="tabs">
+    <a href="index.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5Z" fill="currentColor"/></svg><span class="lb">Home</span></a>
+    <a href="guide.html" class="on" aria-current="page"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.3 6.2-1.3 9.5.8 3.3-2.1 6.5-2.1 9.5-.8v13c-3-1.3-6.2-1.3-9.5.8-3.3-2.1-6.5-2.1-9.5-.8Z"/><path d="M12 6.3v13"/></svg><span class="lb">Guide</span></a>
+    <a href="changelog.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.2 7.2a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.2-7.2a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg><span class="lb">Changelog</span></a>
+    <a href="adr/index.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M8.5 12.5h7M8.5 16h5"/></svg><span class="lb">Decisions</span></a>
+    <a href="gallery.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/></svg><span class="lb">Gallery</span></a>
+    <a href="https://github.com/Theyashsawarkar/alankara"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="lb">GitHub</span></a>
+  </div>
+</nav>
+</body>
+</html>

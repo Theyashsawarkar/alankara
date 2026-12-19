@@ -1,0 +1,30 @@
+# Alaṅkāra (alankara)
+
+> Framework-free UI/UX components (plain JS and CSS, no dependencies) for the Spatial look. Each component is one JS file, one CSS file and an ES-module door, copied into a site as a pinned copy.
+
+How an agent should use it:
+
+- Read the catalogue first: every component, its versions, the markup contract, usage, API, theming, accessibility and reduced-motion notes, and the file URLs of each release.
+- Use the markup contract exactly; don't invent classes the script makes itself.
+- Every site keeps a pinned copy: `alankara sync` copies one released version's files into the site (default `assets/alankara/`) with a stamp (alankara.json: version and each file's sha256), and the site loads them from there. Never load them from the Alaṅkāra site or a CDN, and never edit the copy: change the library, release it, and sync again. `alankara sync <site> --check` (CI) fails when the copy isn't exactly a released version.
+
+## Catalogue
+
+- [components.json](https://alankara.theyashsawarkar.dev/components.json): everything, machine-readable
+
+## MCP
+
+- Remote (streamable HTTP): https://alankara-mcp.theyashsawarkar.dev/mcp (not deployed yet)
+- Local (stdio): `alankara mcp` from a checkout of the repo
+- Tools: list_components, get_component(name, version?), get_usage(name); propose_component(...) to propose a new one (a draft the user approves; remotely it needs a bearer token), list_proposals (local)
+
+- [Gallery](https://alankara.theyashsawarkar.dev/gallery.html): every component live
+
+## Components
+
+- [Dock](https://alankara.theyashsawarkar.dev/components/dock.html): The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are. Latest v0.1.0; [dock.js](https://alankara.theyashsawarkar.dev/v0.1.0/dock.js), [dock.css](https://alankara.theyashsawarkar.dev/v0.1.0/dock.css), [dock.mjs](https://alankara.theyashsawarkar.dev/v0.1.0/dock.mjs)
+
+## Optional
+
+- [Source](https://github.com/Theyashsawarkar/alankara)
+- [Releases](https://github.com/Theyashsawarkar/alankara/tags)

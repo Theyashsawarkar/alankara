@@ -87,6 +87,8 @@ Every command:
 
 ### The dock
 
+<p align="center"><img alt="The dock: the near-white capsule on Ideas, the gliding lens on Docs" src="assets/screenshots/dock.png" width="400"></p>
+
 `nav.dock` holds the home link and a `.tabs` row; each tab is an `a` with an icon (`.ic`) and a name (`.lb`). The
 place you're on is `class="on"` in the HTML.
 

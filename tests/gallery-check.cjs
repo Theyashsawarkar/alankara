@@ -38,7 +38,7 @@ async function run(kind) {
         const src = await pg.$eval(`${card} iframe`, (f) => f.src);
         if (!src.includes(`${s.key}=${v}`)) fail(`${id}: switching ${s.key} to ${v} didn't reach the live page`);
         const f = await frameOf();
-        const state = await f.evaluate(() => ({ tabs: document.querySelectorAll("nav.dock .tabs:not(.pill-ink) a").length, mode: (document.querySelector("nav.dock .tabs a") || {}).getAttribute?.("href") || "", reduce: document.documentElement.dataset.akMotion === "reduce", pill: !!document.querySelector(".dock-pill") })).catch(() => null);
+        const state = await f.evaluate(() => ({ tabs: document.querySelectorAll("nav.dock .tabs:not(.pill-ink) a").length, mode: (document.querySelector("nav.dock .tabs:not(.pill-ink) a") || {}).getAttribute?.("href") || "", reduce: document.documentElement.dataset.akMotion === "reduce", pill: !!document.querySelector(".dock-pill") })).catch(() => null);
         if (!state) { fail(`${id}: ${s.key}=${v}: the live page didn't load`); continue; }
         if (id === "dock") {
           if (s.key === "tabs" && state.tabs !== +v) fail(`dock: tabs=${v} shows ${state.tabs}`);

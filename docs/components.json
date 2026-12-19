@@ -1,0 +1,293 @@
+{
+ "library": "alankara",
+ "name": "Alaṅkāra",
+ "site": "https://alankara.theyashsawarkar.dev",
+ "repo": "https://github.com/Theyashsawarkar/alankara",
+ "description": "Framework-free UI/UX components (plain JS and CSS, no dependencies) for the Spatial look.",
+ "versions": [
+  "v0.1.0"
+ ],
+ "pinned_copies": "Every site keeps a pinned copy: `alankara sync` copies one released version's files into the site (default `assets/alankara/`) with a stamp (alankara.json: version and each file's sha256), and the site loads them from there. Never load them from the Alaṅkāra site or a CDN, and never edit the copy: change the library, release it, and sync again. `alankara sync <site> --check` (CI) fails when the copy isn't exactly a released version.",
+ "mcp": {
+  "local": "alankara mcp (stdio)",
+  "remote": "https://alankara-mcp.theyashsawarkar.dev/mcp",
+  "tools": [
+   "list_components",
+   "get_component",
+   "get_usage"
+  ],
+  "instructions": "Alaṅkāra is a framework-free UI/UX component library (plain JS and CSS, no dependencies). Call list_components to see what exists, get_component for a component's files, markup contract, API, theming and accessibility notes, and get_usage for how to add it to a site. Follow the markup contract exactly. Sites keep a pinned copy of a released version (`alankara sync`), never a link to a CDN, and never an edited copy.",
+  "tool_definitions": [
+   {
+    "name": "list_components",
+    "description": "Every Alaṅkāra component: name, title, one-line purpose, released versions and the latest.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {}
+    }
+   },
+   {
+    "name": "get_component",
+    "description": "One component in full: its JS, CSS and ES-module files (contents), the markup contract, a minimal usage example, the API, theming custom properties, accessibility, reduced-motion and no-script notes. version (e.g. v0.1.0) defaults to the newest release.",
+    "inputSchema": {
+     "type": "object",
+     "required": [
+      "name"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   {
+    "name": "get_usage",
+    "description": "How to add a component to a site: the `alankara sync` command, the pinned-copy rule, the CI check, the markup and how to start it.",
+    "inputSchema": {
+     "type": "object",
+     "required": [
+      "name"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  ],
+  "propose_tool": {
+   "name": "propose_component",
+   "description": "Propose a new component. It is never published: it is checked (a slug name, size caps, no network fetches, no eval, rounded corners, reduced-motion support, no secrets or private data) and kept as a draft for the user to approve (locally: components/<name>/ with status draft, after a browser smoke test; remotely: a pull request). js and css are the component's own code (it may use globalThis.Alankara's core: glide, glideTo, frame, still); markup is the smallest complete HTML; demo_html is a page body that shows it working.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "name",
+     "title",
+     "purpose",
+     "js",
+     "css",
+     "markup",
+     "demo_html"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "a slug: lower-case letters, digits, -"
+     },
+     "title": {
+      "type": "string"
+     },
+     "purpose": {
+      "type": "string",
+      "description": "one line"
+     },
+     "description": {
+      "type": "string",
+      "description": "the markup contract, API, a11y notes"
+     },
+     "js": {
+      "type": "string"
+     },
+     "css": {
+      "type": "string"
+     },
+     "markup": {
+      "type": "string"
+     },
+     "demo_html": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "proposal_rules": {
+   "name": "^[a-z][a-z0-9-]{1,30}$",
+   "reserved": [
+    "core",
+    "dist",
+    "docs",
+    "demo",
+    "tests",
+    "worker",
+    "alankara"
+   ],
+   "caps": {
+    "js": 60000,
+    "css": 30000,
+    "markup": 20000,
+    "demo_html": 60000,
+    "description": 4000,
+    "title": 60,
+    "purpose": 300,
+    "total": 150000
+   },
+   "forbidden": [
+    {
+     "in": [
+      "js",
+      "demo_html"
+     ],
+     "pattern": "\\bfetch\\s*\\(",
+     "why": "a network fetch"
+    },
+    {
+     "in": [
+      "js",
+      "demo_html"
+     ],
+     "pattern": "XMLHttpRequest|\\bWebSocket\\b|\\bEventSource\\b|sendBeacon",
+     "why": "a network request"
+    },
+    {
+     "in": [
+      "js",
+      "demo_html"
+     ],
+     "pattern": "\\bimport\\s*\\(|\\bimport\\s[^;]*\\bfrom\\s*[\\\"']",
+     "why": "an import (a component is one self-contained file)"
+    },
+    {
+     "in": [
+      "js",
+      "demo_html"
+     ],
+     "pattern": "\\beval\\s*\\(|new\\s+Function\\b|set(Timeout|Interval)\\s*\\(\\s*[\\\"'`]",
+     "why": "eval or code from a string"
+    },
+    {
+     "in": [
+      "js",
+      "demo_html"
+     ],
+     "pattern": "document\\.write",
+     "why": "document.write"
+    },
+    {
+     "in": [
+      "css"
+     ],
+     "pattern": "@import",
+     "why": "an @import (a network fetch)"
+    },
+    {
+     "in": [
+      "css",
+      "markup",
+      "demo_html"
+     ],
+     "pattern": "url\\(\\s*[\\\"']?(https?:)?//",
+     "why": "an external url() (a network fetch)"
+    },
+    {
+     "in": [
+      "markup",
+      "demo_html"
+     ],
+     "pattern": "(src|href|action|srcset)\\s*=\\s*[\\\"']?(https?:)?//",
+     "why": "an external resource (a network fetch)"
+    },
+    {
+     "in": [
+      "markup",
+      "demo_html"
+     ],
+     "pattern": "<iframe|<object|<embed|<html|<head|<body",
+     "why": "a frame or a whole page (send the body's markup only)"
+    },
+    {
+     "in": [
+      "css",
+      "demo_html"
+     ],
+     "pattern": "border(-[a-z-]+)?-radius\\s*:\\s*0(px)?\\s*[;}!]",
+     "why": "a square corner (every corner is rounded)"
+    }
+   ],
+   "secrets": [
+    {
+     "pattern": "AKIA[0-9A-Z]{16}",
+     "why": "an AWS access key"
+    },
+    {
+     "pattern": "gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}",
+     "why": "a GitHub token"
+    },
+    {
+     "pattern": "sk-[A-Za-z0-9_-]{20,}",
+     "why": "an API key"
+    },
+    {
+     "pattern": "xox[baprs]-[A-Za-z0-9-]{10,}",
+     "why": "a Slack token"
+    },
+    {
+     "pattern": "AIza[0-9A-Za-z_-]{35}",
+     "why": "a Google API key"
+    },
+    {
+     "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+     "why": "a private key"
+    },
+    {
+     "pattern": "[A-Za-z0-9._%+-]+@(?!example\\.(com|org|net)\\b)[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}",
+     "why": "an email address (use name@example.com)"
+    },
+    {
+     "pattern": "\\+\\d{1,3}[\\s-]?\\d{4,5}[\\s-]?\\d{5,6}\\b|\\b[6-9]\\d{9}\\b",
+     "why": "a phone number (use made-up data)"
+    }
+   ],
+   "motion": {
+    "if": "transition|animation|requestAnimationFrame|\\.animate\\(",
+    "needs": "prefers-reduced-motion|\\.still\\(|akMotion|ak-motion"
+   }
+  }
+ },
+ "components": [
+  {
+   "name": "dock",
+   "title": "Dock",
+   "purpose": "The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are.",
+   "since": "0.1.0",
+   "versions": [
+    "v0.1.0"
+   ],
+   "latest": "v0.1.0",
+   "files": {
+    "dock.js": "https://alankara.theyashsawarkar.dev/v0.1.0/dock.js",
+    "dock.css": "https://alankara.theyashsawarkar.dev/v0.1.0/dock.css",
+    "dock.mjs": "https://alankara.theyashsawarkar.dev/v0.1.0/dock.mjs"
+   },
+   "contract": "`nav.dock` holds, in this order, the home link and one `.tabs` row of links. Each tab is an `a` with an icon\n(`.ic`, an inline SVG, 18 px) and its name (`.lb`). The place you're on carries `class=\"on\"` in the HTML (the server\nknows it), so it's right before the script runs and without it.\n\n```html\n<nav class=\"dock\" aria-label=\"Pages\">\n  <a class=\"home on\" href=\"/\" aria-label=\"Site name, home\"><img src=\"/logo.svg\" alt=\"\" width=\"34\" height=\"34\"></a>\n  <div class=\"tabs\">\n    <a href=\"/work/\"><svg class=\"ic\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">...</svg><span class=\"lb\">Work</span></a>\n    <a href=\"/blog/\"><svg class=\"ic\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">...</svg><span class=\"lb\">Blog</span></a>\n  </div>\n</nav>\n```\n\n- The home link may use another class (pass `home: \".brand\"`); the script adds `ak-home` to it.\n- The logo is drawn as a circle whatever its shape.\n- One-page sites (`mode: \"sections\"`): tabs are `#id` links to sections of the page; Home links to `#top` (or\n  `index.html#top`, the same page) and is current at the top of the page.\n- Multi-page sites (`mode: \"pages\"`): tabs are page links; your router calls `setCurrent()` when it changes page.\n- Don't add `.dock-pill`, `.pill-ink`, `.home-ink` or `.glide-lens` yourself: the script makes them.",
+   "usage": "```html\n<link rel=\"stylesheet\" href=\"/assets/alankara/dock.css\">   <!-- before the site's own stylesheet -->\n<script src=\"/assets/alankara/dock.js\" defer></script>\n<script>addEventListener(\"DOMContentLoaded\", () => Alankara.dock(document.querySelector(\"nav.dock\"), { mode: \"sections\" }))</script>\n```\n\nAs an ES module (a site with a router, mode \"pages\"):\n\n```js\nimport { dock } from \"/assets/alankara/dock.mjs\";\nconst nav = dock(document.querySelector(\"nav.dock\"), { mode: \"pages\", home: \".brand\" });\n// when your router moves to another page:\nnav.setCurrent(nav.itemFor(url.pathname));   // the capsule sets off at once, while the page changes\n```",
+   "api": "`Alankara.dock(nav, options)` returns `{ el, mode, setCurrent(el), current(), itemFor(path), refresh() }`, or null\nwhen `nav` isn't there. Calling it twice on one nav returns the same object.\n\nOptions: `mode` \"sections\" (default) or \"pages\"; `home` the home link's selector (\".home\"); `tabs` the tabs'\nselector (\".tabs a\"); `lens` false to turn the gliding lens off; `spyAt` where on the screen a section becomes\ncurrent (0.4 of its height); `offset` the gap kept above a section a click glides to, when it has no\nscroll-margin-top (32 px).\n\n- `setCurrent(el)`: el is a tab, the home link, or null. Marks it `.on` with `aria-current` (\"page\" in pages mode)\n  and the capsule travels there from where it was.\n- `itemFor(path)`: the home link or tab whose href has that path (`/` and `/index.html` are the same), or null.\n- `refresh()`: measure the names again and settle the capsule (after you change the tabs or their text).\n\nAlso on `Alankara`: `glide(host, items, {pill, colour})` (the lens, for your own button groups), `glideTo(y, done)`\n(the page glide), `stopGlide()`, `frame(fn)`, `version`.",
+   "theming": {
+    "--ak-curve": "the curve of every move and colour (cubic-bezier(.65,0,.35,1))",
+    "--ak-t": "how long a move takes (1s)",
+    "--ak-t-colour": "how long a colour change takes (.8s)",
+    "--ak-ink": "the capsule's colour, and a hovered name (#f4f4f2)",
+    "--ak-ink-dim": "a tab at rest (rgba(244,244,242,.72))",
+    "--ak-on-ink": "a name on the capsule (#0b0b0d)",
+    "--ak-lens": "the lens's tint, and Home's glass when it's current (#f4f4f2)",
+    "--ak-hover": "a hovered tab's background without the script (rgba(244,244,242,.08))",
+    "--ak-surface": "the dock's background (rgba(24,25,29,.9))",
+    "--ak-rim": "its 1 px edge (rgba(255,255,255,.09))",
+    "--ak-blur": "the blur behind it (28px)",
+    "--ak-shadow": "its shadow and lit top edge",
+    "--ak-size": "a tab's height and Home's size (44px)",
+    "--ak-logo": "the logo's size (34px)",
+    "--ak-bottom": "its distance from the bottom of the screen (18px)",
+    "--ak-z": "its z-index (60)"
+   },
+   "accessibility": "- The dock is a `nav` with an `aria-label`; the home link needs an `aria-label` (its logo is `alt=\"\"`).\n- Every tab keeps its name in the DOM (`.lb`), so screen readers read it even while it's closed.\n- The current place gets `aria-current` (\"page\" in pages mode, \"true\" for a section).\n- Keyboard: tabs are ordinary links; a focused tab opens its name (`:focus-visible`), like hover.\n- The capsule, its dark copies and the lens are `aria-hidden` and can't be focused or clicked.\n- Touch screens and coarse pointers get no lens (there's no hover); the capsule still travels.",
+   "reduced_motion": "With `prefers-reduced-motion: reduce` nothing moves: no lens, no travelling capsule (the current tab is drawn\nnear-white by CSS instead), names open without a transition, and a click jumps to its section. Everything still\nworks.",
+   "no_script": "Without the script the dock is still complete: the tab marked `.on` in the HTML is a near-white tab with its name\nopen, Home marked `.on` wears its glass, hovered tabs open their names, and the links work.",
+   "get_usage": "# Adding the Dock (Alaṅkāra v0.1.0) to a site\n\n1. Copy a released version into the site (pinned copy):\n\n       alankara sync <site-dir> --to assets/alankara            # the newest release\n       alankara sync <site-dir> --to assets/alankara --version v0.1.0\n\n   Without the command: download dock.js, dock.css, dock.mjs from https://alankara.theyashsawarkar.dev/v0.1.0/ and the stamp\n   https://alankara.theyashsawarkar.dev/v0.1.0/alankara.json into the same folder.\n\n2. Every site keeps a pinned copy: `alankara sync` copies one released version's files into the site (default `assets/alankara/`) with a stamp (alankara.json: version and each file's sha256), and the site loads them from there. Never load them from the Alaṅkāra site or a CDN, and never edit the copy: change the library, release it, and sync again. `alankara sync <site> --check` (CI) fails when the copy isn't exactly a released version.\n\n3. In CI: `alankara sync <site-dir> --to assets/alankara --check` (exit 1 when the copy differs from every release).\n\n4. Markup:\n\n`nav.dock` holds, in this order, the home link and one `.tabs` row of links. Each tab is an `a` with an icon\n(`.ic`, an inline SVG, 18 px) and its name (`.lb`). The place you're on carries `class=\"on\"` in the HTML (the server\nknows it), so it's right before the script runs and without it.\n\n```html\n<nav class=\"dock\" aria-label=\"Pages\">\n  <a class=\"home on\" href=\"/\" aria-label=\"Site name, home\"><img src=\"/logo.svg\" alt=\"\" width=\"34\" height=\"34\"></a>\n  <div class=\"tabs\">\n    <a href=\"/work/\"><svg class=\"ic\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">...</svg><span class=\"lb\">Work</span></a>\n    <a href=\"/blog/\"><svg class=\"ic\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">...</svg><span class=\"lb\">Blog</span></a>\n  </div>\n</nav>\n```\n\n- The home link may use another class (pass `home: \".brand\"`); the script adds `ak-home` to it.\n- The logo is drawn as a circle whatever its shape.\n- One-page sites (`mode: \"sections\"`): tabs are `#id` links to sections of the page; Home links to `#top` (or\n  `index.html#top`, the same page) and is current at the top of the page.\n- Multi-page sites (`mode: \"pages\"`): tabs are page links; your router calls `setCurrent()` when it changes page.\n- Don't add `.dock-pill`, `.pill-ink`, `.home-ink` or `.glide-lens` yourself: the script makes them.\n\n5. Load and start it:\n\n```html\n<link rel=\"stylesheet\" href=\"/assets/alankara/dock.css\">   <!-- before the site's own stylesheet -->\n<script src=\"/assets/alankara/dock.js\" defer></script>\n<script>addEventListener(\"DOMContentLoaded\", () => Alankara.dock(document.querySelector(\"nav.dock\"), { mode: \"sections\" }))</script>\n```\n\nAs an ES module (a site with a router, mode \"pages\"):\n\n```js\nimport { dock } from \"/assets/alankara/dock.mjs\";\nconst nav = dock(document.querySelector(\"nav.dock\"), { mode: \"pages\", home: \".brand\" });\n// when your router moves to another page:\nnav.setCurrent(nav.itemFor(url.pathname));   // the capsule sets off at once, while the page changes\n```\n\n6. API:\n\n`Alankara.dock(nav, options)` returns `{ el, mode, setCurrent(el), current(), itemFor(path), refresh() }`, or null\nwhen `nav` isn't there. Calling it twice on one nav returns the same object.\n\nOptions: `mode` \"sections\" (default) or \"pages\"; `home` the home link's selector (\".home\"); `tabs` the tabs'\nselector (\".tabs a\"); `lens` false to turn the gliding lens off; `spyAt` where on the screen a section becomes\ncurrent (0.4 of its height); `offset` the gap kept above a section a click glides to, when it has no\nscroll-margin-top (32 px).\n\n- `setCurrent(el)`: el is a tab, the home link, or null. Marks it `.on` with `aria-current` (\"page\" in pages mode)\n  and the capsule travels there from where it was.\n- `itemFor(path)`: the home link or tab whose href has that path (`/` and `/index.html` are the same), or null.\n- `refresh()`: measure the names again and settle the capsule (after you change the tabs or their text).\n\nAlso on `Alankara`: `glide(host, items, {pill, colour})` (the lens, for your own button groups), `glideTo(y, done)`\n(the page glide), `stopGlide()`, `frame(fn)`, `version`.\n"
+  }
+ ]
+}

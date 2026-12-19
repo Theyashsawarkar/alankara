@@ -1,6 +1,6 @@
 /* Alaṅkāra's gallery: every component live, with its switches, its code and its changes. Built on the family's page
    (home.css): graphite glass, very round, near-white where you are, colour only for meaning. */
-.gallery{margin-top:44px;padding-bottom:140px;display:grid;gap:22px}
+.gallery{margin-top:44px;padding-bottom:140px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .g-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px;border-radius:999px;position:sticky;top:14px;z-index:5}
 .g-tools input{flex:1 1 220px;min-width:0;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--rim);background:#060607;color:var(--ink);font:400 15px var(--sans);outline:none;
   transition:border-color .8s var(--fluid)}
@@ -12,9 +12,10 @@
 .g-count{color:var(--ink3);font-size:13.5px;padding:0 14px 0 4px;margin-left:auto}
 .g-empty{padding:22px 26px;border-radius:28px;color:var(--ink2)}
 .g-empty button{margin-left:8px;height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--rim);background:var(--glass2);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
-.g-list{display:grid;gap:22px}
+.g-list{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 
-.comp{border-radius:var(--r-card);padding:24px;display:grid;gap:16px;min-width:0}
+.comp{border-radius:var(--r-card);padding:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.comp > *{min-width:0}
 .c-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .c-head h2{margin:0;font:500 26px/1.15 var(--sans);letter-spacing:-.02em}
 .c-head h2 a{text-decoration:none}

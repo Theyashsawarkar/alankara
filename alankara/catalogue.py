@@ -291,10 +291,12 @@ def llms_txt(cat):
              "## MCP", "",
              f"- Remote (streamable HTTP): {cat['mcp']['remote']}" + ("" if REMOTE_LIVE else " (not deployed yet)"),
              "- Local (stdio): `alankara mcp` from a checkout of the repo",
-             "- Tools: list_components, get_component(name, version?), get_usage(name)", "",
+             "- Tools: list_components, get_component(name, version?), get_usage(name); propose_component(...) to "
+             "propose a new one (a draft the user approves; remotely it needs a bearer token), list_proposals (local)", "",
+             f"- [Gallery]({SITE}/gallery.html): every component live", "",
              "## Components", ""]
     for e in cat["components"]:
-        lines.append(f"- [{e['title']}]({SITE}/#{e['name']}): {e['purpose']} Latest {e['latest'] or 'unreleased'}; "
+        lines.append(f"- [{e['title']}]({SITE}/components/{e['name']}.html): {e['purpose']} Latest {e['latest'] or 'unreleased'}; "
                      + ", ".join(f"[{f}]({u})" for f, u in e["files"].items()))
     lines += ["", "## Optional", "", f"- [Source]({REPO})", f"- [Releases]({REPO}/tags)", ""]
     return "\n".join(lines)

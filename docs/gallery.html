@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery · alankara</title>
+<meta name="description" content="Every component, live: switch its options, then copy its markup, code and the `alankara sync` command.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Gallery · alankara">
+<meta property="og:description" content="Every component, live: switch its options, then copy its markup, code and the `alankara sync` command.">
+<meta property="og:image" content="https://alankara.theyashsawarkar.dev/assets/tour/poster.webp">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tiro-vayu.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* the page waits, hidden, for its fonts (home.js then adds "ready"); if that never comes, show it anyway */
+document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("ready")},2500)</script>
+<link rel="stylesheet" href="assets/alankara/dock.css">
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/alankara/dock.js" defer></script>
+<script src="assets/home.js" defer></script>
+<link rel="stylesheet" href="assets/gallery.css">
+<script src="assets/gallery.js" defer></script>
+</head>
+<body id="top">
+<canvas class="breeze" aria-hidden="true"></canvas>
+<header class="doc-head wrap">
+  <a class="brand" href="index.html" aria-label="alankara, home"><img class="logo tile" src="assets/logo.svg" alt="" width="56" height="56"><span aria-hidden="true">alankara</span></a>
+  <h1>Gallery</h1>
+  <p class="sub">Every component, live: switch its options, then copy its markup, code and the <code>alankara sync</code> command.</p>
+</header>
+<main class="wrap gallery">
+  <div class="g-tools glass" role="search">
+    <input type="search" id="g-q" placeholder="Search components" aria-label="Search components" autocomplete="off" spellcheck="false">
+    <label class="g-sort"><span>Sort</span><select id="g-sort" aria-label="Sort components"><option value="name">By name</option><option value="new">Newest first</option></select></label>
+    <span class="g-count" aria-live="polite">1 component</span>
+  </div>
+  <div class="g-list"><article class="comp glass" id="dock" aria-labelledby="dock-h" data-name="dock" data-title="Dock" data-purpose="The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are." data-since="0.1.0">
+  <div class="c-head"><h2 id="dock-h"><a href="components/dock.html">Dock</a></h2><span class="chip">v0.1.0</span></div>
+  <p class="c-purpose">The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are.</p>
+  <div class="c-stage"><iframe title="Dock, live" src="play/dock.html?mode=sections&tabs=4&label=short&motion=full" data-play="play/dock.html" loading="lazy"></iframe></div>
+  <div class="c-ctrls"><div class="seg" role="radiogroup" aria-label="Mode" data-key="mode"><span class="seg-l" aria-hidden="true">Mode</span><button type="button" role="radio" aria-checked="true" data-value="sections">One page</button><button type="button" role="radio" aria-checked="false" data-value="pages">Pages</button></div><div class="seg" role="radiogroup" aria-label="Tabs" data-key="tabs"><span class="seg-l" aria-hidden="true">Tabs</span><button type="button" role="radio" aria-checked="false" data-value="2">2</button><button type="button" role="radio" aria-checked="true" data-value="4">4</button><button type="button" role="radio" aria-checked="false" data-value="6">6</button></div><div class="seg" role="radiogroup" aria-label="Names" data-key="label"><span class="seg-l" aria-hidden="true">Names</span><button type="button" role="radio" aria-checked="true" data-value="short">Short</button><button type="button" role="radio" aria-checked="false" data-value="long">Long</button></div><div class="seg" role="radiogroup" aria-label="Motion" data-key="motion"><span class="seg-l" aria-hidden="true">Motion</span><button type="button" role="radio" aria-checked="true" data-value="full">Full</button><button type="button" role="radio" aria-checked="false" data-value="reduce">Reduced</button></div></div>
+  <div class="c-code"><div class="c-tabs" role="tablist" aria-label="Dock's code"><button type="button" role="tab" aria-selected="true" tabindex="0" data-tab="markup">Markup</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="js">dock.js</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="css">dock.css</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="mjs">dock.mjs</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="sync">Sync</button></div><div class="c-panel" role="tabpanel" data-panel="markup" aria-label="Markup"><pre class="snippet"><code>&lt;nav class=&quot;dock&quot; aria-label=&quot;Pages&quot;&gt;
+  &lt;a class=&quot;home on&quot; href=&quot;/&quot; aria-label=&quot;Site name, home&quot;&gt;&lt;img src=&quot;/logo.svg&quot; alt=&quot;&quot; width=&quot;34&quot; height=&quot;34&quot;&gt;&lt;/a&gt;
+  &lt;div class=&quot;tabs&quot;&gt;
+    &lt;a href=&quot;/work/&quot;&gt;&lt;svg class=&quot;ic&quot; width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;7&quot; width=&quot;18&quot; height=&quot;13&quot; rx=&quot;3&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;lb&quot;&gt;Work&lt;/span&gt;&lt;/a&gt;
+    &lt;a href=&quot;/blog/&quot;&gt;&lt;svg class=&quot;ic&quot; width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 20h4L19 9a3 3 0 0 0-4-4L4 16Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;lb&quot;&gt;Blog&lt;/span&gt;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="js" aria-label="dock.js" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.0 · dock · MIT · https://alankara.theyashsawarkar.dev
+    A pinned copy: change it in the library (https://github.com/Theyashsawarkar/alankara), release, then `alankara sync`. */
+/* Alaṅkāra core: what every component shares. One frame clock, the gliding lens and the page glide.
+   Framework-free and dependency-free. It runs as a plain script and inside an ES module alike (strict mode, no
+   `this`, no `export`): it fills globalThis.Alankara once, however many components bring it along. */
+(function (G) {
+  &quot;use strict&quot;;
+  const A = (G.Alankara = G.Alankara || {});
+  if (A.core) return;
+  A.core = true;
+  A.version = &quot;0.1.0&quot;;
+
+  const mq = (q) =&gt; typeof matchMedia === &quot;function&quot; &amp;&amp; matchMedia(q).matches;
+  /* Reduced motion: the reader&#x27;s setting, or the site&#x27;s own switch (&lt;html data-ak-motion=&quot;reduce&quot;&gt;) */
+  A.still = () =&gt; (typeof document !== &quot;undefined&quot; &amp;&amp; document.documentElement.dataset.akMotion === &quot;reduce&quot;) || mq(&quot;(prefers-reduced-motion: reduce)&quot;);
+
+  /* A frame that always comes: the next animation frame, or 40 ms at the latest (some views pause animation frames).
+     Anything that must happen (a capsule arriving, a page glide) runs on it, never on requestAnimationFrame alone. */
+  A.frame = (fn) =&gt; {
+    let done = false;
+    const go = () =&gt; { if (!done) { done = true; fn(performance.now()); } };
+    requestAnimationFrame(go); setTimeout(go, 40);
+  };
+
+  /* The gliding lens: tinted glass that travels to the item under the pointer, in its colour, and fits it (and its
+     name, as it opens). A critically damped spring moves it in fixed 1/120 s steps (the same glide at any frame rate;
+     it bends toward a new item instead of restarting) and it stretches a little along its path, like a drop. Items open
+     only on real pointer movement (host.js-hot, item.hot): an item sliding under a still pointer changes nothing.
+     Only for a fine pointer that can hover, and never with reduced motion. */
+  A.glide = function glide(host, items, { pill = (el) =&gt; el, colour = () =&gt; &quot;#f4f4f2&quot; } = {}) {
+    if (!host || !items.length || !mq(&quot;(hover:hover) and (pointer:fine)&quot;) || A.still()) return null;
+    const lens = document.createElement(&quot;span&quot;); lens.className = &quot;glide-lens&quot;; lens.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;); host.append(lens);   // last, so nth-child colours stay
+    const W = 2 * Math.PI;   // settles in about a second
+    const at = (el) =&gt; { const h = host.getBoundingClientRect(), r = pill(el).getBoundingClientRect();
+      return { x: r.left - h.left - host.clientLeft, y: r.top - h.top - host.clientTop, w: r.width, h: r.height }; };
+    let cur = null, raf = 0, last = 0, idle = 0, live = false, p = null, v = { x: 0, y: 0, w: 0, h: 0 };
+    const step = (now) =&gt; {
+      let dt = Math.min(0.25, (now - (last || now)) / 1000); last = now;
+      if (cur) { const g = at(cur);
+        while (dt &gt; 0) { const s = Math.min(1 / 120, dt); dt -= s;
+          for (const k of [&quot;x&quot;, &quot;y&quot;, &quot;w&quot;, &quot;h&quot;]) { v[k] += (W * W * (g[k] - p[k]) - 2 * W * v[k]) * s; p[k] += v[k] * s; } } }
+      const sx = Math.min(22, Math.abs(v.x) * 0.045), sy = Math.min(22, Math.abs(v.y) * 0.045);
+      lens.style.transform = `translate(${(p.x - sx / 2).toFixed(2)}px,${(p.y - sy / 2).toFixed(2)}px)`;
+      lens.style.width = (p.w + sx).toFixed(2) + &quot;px&quot;; lens.style.height = (p.h + sy).toFixed(2) + &quot;px&quot;;
+      const settled = !cur || Object.values(v).every((x) =&gt; Math.abs(x) &lt; 0.5);
+      raf = live || !settled ? requestAnimationFrame(step) : 0;
+    };
+    host.classList.add(&quot;js-hot&quot;);
+    const pick = (el) =&gt; {
+      clearTimeout(idle);
+      if (!cur) { p = at(el); v = { x: 0, y: 0, w: 0, h: 0 };
+        lens.style.transition = &quot;none&quot;; lens.style.setProperty(&quot;--lc&quot;, colour(el)); void lens.offsetWidth; lens.style.transition = &quot;&quot;; }
+      cur = el; live = true; host.classList.add(&quot;gliding&quot;); lens.style.setProperty(&quot;--lc&quot;, colour(el));
+      if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+      items.forEach((i) =&gt; i.classList.toggle(&quot;hot&quot;, i === el));
+    };
+    host.addEventListener(&quot;pointermove&quot;, (e) =&gt; { const el = items.find((i) =&gt; i.contains(e.target)); if (el &amp;&amp; (el !== cur || !host.classList.contains(&quot;gliding&quot;))) pick(el); });
+    host.addEventListener(&quot;pointerleave&quot;, () =&gt; { host.classList.remove(&quot;gliding&quot;); items.forEach((i) =&gt; i.classList.remove(&quot;hot&quot;)); idle = setTimeout(() =&gt; { live = false; cur = null; }, 1100); });
+    return lens;
+  };
+
+  /* Scrolling for you: slow in, slow out, paced by the distance (0.7 to 2.2 s). The reader&#x27;s own wheel, touch or keys
+     take over at once. With reduced motion it jumps. */
+  let glideId = 0, gliding = false;
+  A.stopGlide = () =&gt; { glideId++; gliding = false; };
+  A.isGliding = () =&gt; gliding;
+  if (typeof addEventListener === &quot;function&quot;)
+    [&quot;wheel&quot;, &quot;touchstart&quot;, &quot;keydown&quot;, &quot;pointerdown&quot;].forEach((t) =&gt; addEventListener(t, (e) =&gt; {
+      if (gliding &amp;&amp; !(t === &quot;pointerdown&quot; &amp;&amp; e.target.closest &amp;&amp; e.target.closest(&quot;a,button&quot;))) A.stopGlide(); }, { passive: true }));
+  A.glideTo = function glideTo(y, done) {
+    A.stopGlide();
+    const from = scrollY, to = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)), d = to - from;
+    if (A.still() || Math.abs(d) &lt; 2) { scrollTo({ top: to, behavior: &quot;instant&quot; }); if (done) done(); return; }
+    const dur = Math.min(2200, 700 + Math.sqrt(Math.abs(d)) * 22), t0 = performance.now(), mine = ++glideId;
+    const ease = (t) =&gt; (t &lt; 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    gliding = true;
+    const step = (now) =&gt; {
+      if (mine !== glideId) return;
+      const t = Math.min(1, (now - t0) / dur);
+      scrollTo({ top: from + d * ease(t), behavior: &quot;instant&quot; });
+      if (t &lt; 1) A.frame(step); else { gliding = false; if (done) done(); }
+    };
+    A.frame(step);
+  };
+})(globalThis);
+
+/* Alaṅkāra dock: the floating bottom navbar (theyashsawarkar.dev&#x27;s, the reference for every site&#x27;s dock).
+   Needs core.js (the dist file carries it). Markup:
+
+     &lt;nav class=&quot;dock&quot; aria-label=&quot;Pages&quot;&gt;
+       &lt;a class=&quot;home on&quot; href=&quot;/&quot; aria-label=&quot;Site, home&quot;&gt;&lt;img src=&quot;logo.svg&quot; alt=&quot;&quot; width=&quot;34&quot; height=&quot;34&quot;&gt;&lt;/a&gt;
+       &lt;div class=&quot;tabs&quot;&gt;
+         &lt;a href=&quot;#tour&quot;&gt;&lt;svg class=&quot;ic&quot; ...&gt;&lt;/svg&gt;&lt;span class=&quot;lb&quot;&gt;Tour&lt;/span&gt;&lt;/a&gt; ...
+       &lt;/div&gt;
+     &lt;/nav&gt;
+
+   const d = Alankara.dock(nav, { mode: &quot;sections&quot; | &quot;pages&quot;, home: &quot;.home&quot;, tabs: &quot;.tabs a&quot; });
+   d.setCurrent(el)   the capsule travels to el (a tab, or the home link; null: nothing is current)
+   d.itemFor(path)    the home link or tab whose href is that path (pages mode: for a router)
+   d.refresh()        re-measure the names and the capsule after the tabs changed
+*/
+(function (G) {
+  &quot;use strict&quot;;
+  const A = (G.Alankara = G.Alankara || {});
+  if (A.dock) return;
+
+  A.dock = function dock(nav, opts) {
+    if (typeof nav === &quot;string&quot;) nav = document.querySelector(nav);
+    if (!nav) return null;
+    if (nav.__alankaraDock) return nav.__alankaraDock;
+    const o = Object.assign({ mode: &quot;sections&quot;, home: &quot;.home&quot;, tabs: &quot;.tabs a&quot;, lens: true, spyAt: 0.4, offset: 32 }, opts || {});
+    const $$ = (s, r) =&gt; Array.from((r || nav).querySelectorAll(s));
+    const still = A.still();
+    const homeEl = o.home ? nav.querySelector(o.home) : null;
+    if (homeEl) homeEl.classList.add(&quot;ak-home&quot;);
+    const tabsEl = nav.querySelector(&quot;.tabs&quot;);
+    const realTabs = () =&gt; $$(o.tabs).filter((a) =&gt; !a.closest(&quot;.pill-ink&quot;));
+    const places = () =&gt; (homeEl ? [homeEl] : []).concat(realTabs());
+    const measure = () =&gt; $$(&quot;.lb&quot;, tabsEl || nav).forEach((lb) =&gt; { if (!lb.closest(&quot;.pill-ink&quot;)) lb.style.setProperty(&quot;--lw&quot;, Math.ceil(lb.scrollWidth) + 1 + &quot;px&quot;); });
+
+    // names open to exactly their width, so the whole slow-in, slow-out curve is seen
+    measure();
+    if (o.lens) A.glide(nav, places());
+
+    /* The near-white capsule sits on the place you&#x27;re on and travels to the next one, carrying a dark copy of the tab
+       row (and of the logo) so whatever passes under it reads dark. Home is a place too: arriving there the capsule
+       fades out (3x quicker than it travels) and Home wears its hover look instead; leaving Home it fades in on the
+       way. It always travels from where it was; it never pops up somewhere. */
+    let pillEl = null, pillInk = null, homeInk = null, at = null, vel = { x: 0, w: 0, o: 0 }, running = 0, last = 0, alive = 0, lastGoal = null;
+    const current = () =&gt; realTabs().find((a) =&gt; a.classList.contains(&quot;on&quot;)) || (homeEl &amp;&amp; homeEl.classList.contains(&quot;on&quot;) ? homeEl : null);
+    const goal = () =&gt; {
+      const el = current();
+      if (!el) return lastGoal ? Object.assign({}, lastGoal, { o: 0 }) : null;
+      const h = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
+      lastGoal = { x: r.left - h.left - nav.clientLeft, y: r.top - h.top - nav.clientTop, w: r.width, h: r.height, o: el === homeEl ? 0 : 1 };
+      return lastGoal;
+    };
+    const draw = (g) =&gt; {
+      pillEl.style.transform = `translate(${at.x.toFixed(2)}px,${g.y.toFixed(2)}px)`;
+      pillEl.style.width = at.w.toFixed(2) + &quot;px&quot;; pillEl.style.height = g.h + &quot;px&quot;;
+      const h = nav.getBoundingClientRect();
+      if (pillInk) { const t = tabsEl.getBoundingClientRect();
+        pillInk.style.transform = `translate(${(t.left - h.left - nav.clientLeft - at.x).toFixed(2)}px,${(t.top - h.top - nav.clientTop - g.y).toFixed(2)}px)`; }
+      if (homeInk) { const r = homeEl.getBoundingClientRect();
+        homeInk.style.transform = `translate(${(r.left - h.left - nav.clientLeft - at.x).toFixed(2)}px,${(r.top - h.top - nav.clientTop - g.y).toFixed(2)}px)`; }
+      pillEl.style.opacity = Math.max(0, Math.min(1, at.o)).toFixed(3);
+    };
+    const step = (now) =&gt; {
+      let dt = Math.min(0.25, (now - (last || now)) / 1000); last = now;
+      const g = goal(); if (!g) { running = 0; return; }
+      if (!at) at = { x: g.x, w: g.w, o: g.o };
+      const W = 2 * Math.PI, WO = 3 * W;
+      while (dt &gt; 0) { const s = Math.min(1 / 120, dt); dt -= s;
+        for (const k of [&quot;x&quot;, &quot;w&quot;, &quot;o&quot;]) { const w = k === &quot;o&quot; ? WO : W; vel[k] += (w * w * (g[k] - at[k]) - 2 * w * vel[k]) * s; at[k] += vel[k] * s; } }
+      const quiet = Math.abs(vel.x) &lt; 0.3 &amp;&amp; Math.abs(vel.w) &lt; 0.3 &amp;&amp; Math.abs(vel.o) &lt; 0.01 &amp;&amp; Math.abs(g.x - at.x) &lt; 0.3 &amp;&amp; Math.abs(g.w - at.w) &lt; 0.3 &amp;&amp; Math.abs(g.o - at.o) &lt; 0.01;
+      if (quiet) { at = { x: g.x, w: g.w, o: g.o }; vel = { x: 0, w: 0, o: 0 }; }   // land exactly: no faint capsule left on Home
+      draw(g);
+      running = now &lt; alive || !quiet ? (A.frame(step), 1) : 0;
+    };
+    const kick = (ms) =&gt; { if (!pillEl) return; alive = performance.now() + (ms || 1400); if (!running) { last = 0; running = 1; A.frame(step); } };
+
+    if (!still &amp;&amp; tabsEl) {
+      pillEl = document.createElement(&quot;span&quot;); pillEl.className = &quot;dock-pill&quot;; pillEl.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+      pillInk = tabsEl.cloneNode(true); pillInk.className = &quot;tabs pill-ink&quot;; pillInk.removeAttribute(&quot;id&quot;);
+      $$(&quot;a&quot;, pillInk).forEach((a) =&gt; { a.removeAttribute(&quot;href&quot;); a.removeAttribute(&quot;aria-current&quot;); a.tabIndex = -1; });
+      pillEl.append(pillInk);
+      const copies = $$(&quot;a&quot;, pillInk);
+      new MutationObserver(() =&gt; realTabs().forEach((a, i) =&gt; { if (copies[i]) copies[i].className = a.className; }))
+        .observe(tabsEl, { subtree: true, attributes: true, attributeFilter: [&quot;class&quot;] });
+      if (homeEl) {
+        homeInk = homeEl.cloneNode(true); homeInk.classList.remove(&quot;on&quot;, &quot;hot&quot;); homeInk.classList.add(&quot;home-ink&quot;);
+        [&quot;href&quot;, &quot;aria-label&quot;, &quot;aria-current&quot;].forEach((k) =&gt; homeInk.removeAttribute(k)); homeInk.tabIndex = -1;
+        pillEl.append(homeInk);
+      }
+      nav.prepend(pillEl); nav.classList.add(&quot;js-pill&quot;);
+      kick(600);
+      nav.addEventListener(&quot;transitionrun&quot;, () =&gt; kick());
+      addEventListener(&quot;resize&quot;, () =&gt; { at = null; kick(300); });
+      if (&quot;ResizeObserver&quot; in G) new ResizeObserver(() =&gt; kick(600)).observe(nav);
+      if (document.fonts) document.fonts.ready.then(() =&gt; { measure(); at = null; kick(300); });
+    }
+
+    const mark = (el) =&gt; {
+      const value = o.mode === &quot;pages&quot; ? &quot;page&quot; : &quot;true&quot;;
+      places().forEach((t) =&gt; { const on = t === el; t.classList.toggle(&quot;on&quot;, on); on ? t.setAttribute(&quot;aria-current&quot;, value) : t.removeAttribute(&quot;aria-current&quot;); });
+    };
+    const setCurrent = (el) =&gt; { mark(el || null); kick(); };
+    const page = (p) =&gt; p.replace(/index\.html$/, &quot;&quot;);
+    const itemFor = (path) =&gt; places().find((t) =&gt; t.href &amp;&amp; page(new URL(t.href, location.href).pathname) === page(path)) || null;
+
+    /* One-page sites: the section on screen is current (the top of the page is Home). A click glides the page there
+       and the capsule goes straight to the clicked tab; the scroll spy pauses while the page glides. */
+    if (o.mode === &quot;sections&quot;) {
+      const tabs = realTabs().filter((a) =&gt; (a.getAttribute(&quot;href&quot;) || &quot;&quot;).startsWith(&quot;#&quot;) || (a.hash &amp;&amp; page(new URL(a.href, location.href).pathname) === page(location.pathname)));
+      const secs = tabs.map((a) =&gt; ({ a, s: a.hash.length &gt; 1 &amp;&amp; document.getElementById(decodeURIComponent(a.hash.slice(1))) })).filter((x) =&gt; x.s);
+      const spy = () =&gt; {
+        if (A.isGliding()) return;   // while the page glides to the tab you chose, the capsule is already there
+        const y = innerHeight * o.spyAt; let on = null;
+        for (const x of secs) if (x.s.getBoundingClientRect().top &lt; y) on = x.a;
+        const want = on || homeEl;
+        if (want !== current()) setCurrent(want); else kick();
+      };
+      if (secs.length) { addEventListener(&quot;scroll&quot;, spy, { passive: true }); spy(); }   // no sections here (a reading page): the markup says where you are
+      $$(&quot;a[href*=&#x27;#&#x27;]&quot;).filter((a) =&gt; !a.closest(&quot;.dock-pill&quot;)).forEach((a) =&gt; a.addEventListener(&quot;click&quot;, (e) =&gt; {
+        const u = new URL(a.href, location.href);
+        if (page(u.pathname) !== page(location.pathname) || u.search !== location.search || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+        const t = u.hash.length &gt; 1 &amp;&amp; document.getElementById(decodeURIComponent(u.hash.slice(1)));
+        if (!t &amp;&amp; u.hash !== &quot;#top&quot;) return;
+        e.preventDefault();
+        setCurrent(a === homeEl || !realTabs().includes(a) ? homeEl : a);
+        const y = !t || u.hash === &quot;#top&quot; ? 0 : t.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(t).scrollMarginTop) || o.offset);
+        A.glideTo(y, () =&gt; { history.replaceState(history.state, &quot;&quot;, u.hash); spy(); });
+      }));
+    }
+
+    const api = { el: nav, mode: o.mode, setCurrent, current, itemFor, refresh: () =&gt; { measure(); kick(600); } };
+    nav.__alankaraDock = api;
+    return api;
+  };
+})(globalThis);</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="css" aria-label="dock.css" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.0 · dock · MIT · https://alankara.theyashsawarkar.dev
+    A pinned copy: change it in the library (https://github.com/Theyashsawarkar/alankara), release, then `alankara sync`. */
+/* Alaṅkāra dock: the floating bottom navbar. Load it before the site&#x27;s own stylesheet, so the site can override any
+   rule with a selector of the same weight; theme it with the --ak-* properties on nav.dock. Without the script the
+   place you&#x27;re on is still a near-white tab; with reduced motion nothing moves and everything still works. */
+@property --lc{syntax:&quot;&lt;color&gt;&quot;;inherits:true;initial-value:#f4f4f2}
+
+nav.dock{
+  --ak-curve:cubic-bezier(.65,0,.35,1);   /* slow in, slow out: every move and colour */
+  --ak-t:1s;                             /* a move (a name opening, the lens) */
+  --ak-t-colour:.8s;                     /* a colour */
+  --ak-ink:#f4f4f2;                      /* the capsule, Home&#x27;s glass, a hovered name */
+  --ak-ink-dim:rgba(244,244,242,.72);    /* a tab at rest */
+  --ak-on-ink:#0b0b0d;                   /* a name on the capsule */
+  --ak-lens:#f4f4f2;                     /* the gliding lens&#x27;s tint */
+  --ak-hover:rgba(244,244,242,.08);      /* a hovered tab without the script */
+  --ak-surface:rgba(24,25,29,.9);
+  --ak-rim:rgba(255,255,255,.09);
+  --ak-blur:28px;
+  --ak-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px -20px rgba(0,0,0,.95),0 8px 24px -10px rgba(0,0,0,.8);
+  --ak-size:44px;                        /* a tab&#x27;s height, Home&#x27;s width and height */
+  --ak-logo:34px;
+  --ak-bottom:18px;
+  --ak-z:60;
+  position:fixed;left:50%;bottom:calc(var(--ak-bottom) + env(safe-area-inset-bottom));z-index:var(--ak-z);transform:translateX(-50%);
+  display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;
+  background:var(--ak-surface);border:1px solid var(--ak-rim);
+  -webkit-backdrop-filter:blur(var(--ak-blur)) saturate(160%);backdrop-filter:blur(var(--ak-blur)) saturate(160%);
+  box-shadow:var(--ak-shadow);-webkit-user-select:none;user-select:none}
+nav.dock *,nav.dock *::before{box-sizing:border-box}
+nav.dock a{text-decoration:none;color:var(--ak-ink-dim);border-radius:999px;cursor:pointer;position:relative;z-index:1}
+
+/* Home: the logo, always a circle */
+nav.dock :is(.home,.ak-home){display:flex;flex:none;width:var(--ak-size);height:var(--ak-size);padding:0;align-items:center;justify-content:center;margin-right:2px;
+  transition:background-color var(--ak-t-colour) var(--ak-curve)}
+nav.dock :is(.home,.ak-home) img,nav.dock :is(.home,.ak-home) svg{width:var(--ak-logo);height:var(--ak-logo);border-radius:50%;object-fit:cover;display:block}
+nav.dock :is(.home,.ak-home):hover{background-color:var(--ak-hover)}
+/* Home, when it&#x27;s where you are, looks exactly as it does under the lens: the same tinted glass (no white ring). It is
+   hidden while the lens itself is on Home: one glass, not two. */
+nav.dock :is(.home,.ak-home)::before{content:&quot;&quot;;position:absolute;inset:0;border-radius:999px;z-index:-1;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,color-mix(in oklch,var(--ak-lens) 34%,transparent),color-mix(in oklch,var(--ak-lens) 12%,transparent));
+  border:1px solid color-mix(in oklch,var(--ak-lens) 55%,transparent);box-shadow:inset 0 1px 0 color-mix(in oklch,var(--ak-lens) 50%,#fff 30%);
+  transition:opacity var(--ak-t-colour) var(--ak-curve)}
+nav.dock :is(.home,.ak-home).on::before{opacity:1}
+nav.dock.gliding :is(.home,.ak-home).hot::before,nav.dock .home-ink::before{opacity:0}
+
+/* the tabs: an icon, and a name that opens to exactly its width (--lw, measured by the script) */
+nav.dock .tabs{position:relative;display:flex;gap:2px;isolation:isolate}
+nav.dock .tabs a{display:flex;align-items:center;gap:0;height:var(--ak-size);padding:0 13px;font-size:14px;font-weight:500;white-space:nowrap;
+  transition:color var(--ak-t-colour) var(--ak-curve),background-color var(--ak-t-colour) var(--ak-curve) .14s,padding var(--ak-t) var(--ak-curve) .14s,gap var(--ak-t) var(--ak-curve) .14s}
+nav.dock .tabs a:hover{color:var(--ak-ink)}
+nav.dock .tabs a .ic{flex:none;display:block}
+nav.dock .tabs a .lb{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+  transition:max-width var(--ak-t) var(--ak-curve) .14s,opacity var(--ak-t-colour) var(--ak-curve) .14s}
+nav.dock .tabs a.on,nav.dock .tabs a:hover,nav.dock .tabs a:focus-visible{gap:9px;padding:0 18px 0 15px}
+nav.dock .tabs a.on .lb,nav.dock .tabs a:hover .lb,nav.dock .tabs a:focus-visible .lb{max-width:var(--lw,110px);opacity:1}
+nav.dock .tabs a:hover:not(.on){background-color:var(--ak-hover)}
+nav.dock .tabs a:hover,nav.dock .tabs a:hover .lb{transition-delay:.2s}   /* hover intent: open after the pointer rests */
+nav.dock .tabs a.on,nav.dock .tabs a.on .lb{transition-delay:0s}
+/* without the script, the place you&#x27;re on is a near-white tab; with it, the travelling capsule draws that */
+nav.dock .tabs a.on{background:var(--ak-ink);color:var(--ak-on-ink);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px -6px rgba(0,0,0,.6)}
+
+/* the gliding lens (Alankara.glide): tinted glass under the pointer */
+nav.dock .glide-lens{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;pointer-events:none;opacity:0;z-index:-1;--lc:var(--ak-lens);
+  background:linear-gradient(180deg,color-mix(in oklch,var(--lc) 34%,transparent),color-mix(in oklch,var(--lc) 12%,transparent));
+  border:1px solid color-mix(in oklch,var(--lc) 55%,transparent);box-shadow:inset 0 1px 0 color-mix(in oklch,var(--lc) 50%,#fff 30%);
+  transition:opacity var(--ak-t) var(--ak-curve),--lc 1.1s var(--ak-curve)}
+nav.dock.gliding &gt; .glide-lens{opacity:1}
+nav.dock.gliding .tabs a:hover:not(.on),nav.dock.gliding :is(.home,.ak-home):hover{background-color:transparent}
+/* names open on the tab picked by real pointer movement (.hot), never on a tab sliding under a still pointer; plain
+   :hover is only the fallback without the script */
+nav.dock.js-hot .tabs a:hover:not(.hot):not(.on):not(:focus-visible){gap:0;padding:0 13px}
+nav.dock.js-hot .tabs a:hover:not(.hot):not(.on):not(:focus-visible) .lb{max-width:0;opacity:0}
+nav.dock .tabs a.hot{gap:9px;padding:0 18px 0 15px}
+nav.dock .tabs a.hot .lb{max-width:var(--lw,110px);opacity:1}
+nav.dock .tabs a.hot,nav.dock .tabs a.hot .lb{transition-delay:.2s}
+
+/* the travelling capsule: near-white, carrying a dark copy of the tab row and of the logo */
+nav.dock .dock-pill{position:absolute;left:0;top:0;width:0;height:var(--ak-size);border-radius:999px;background:var(--ak-ink);z-index:2;pointer-events:none;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px -6px rgba(0,0,0,.6)}
+nav.dock.js-pill .tabs:not(.pill-ink) a.on{color:var(--ak-ink);background:transparent;box-shadow:none}
+nav.dock .dock-pill .home-ink{position:absolute;left:0;top:0;margin:0;z-index:auto;pointer-events:none;background:transparent}
+nav.dock .tabs.pill-ink{position:absolute;left:0;top:0;width:max-content;max-width:none;overflow:visible;pointer-events:none;mask-image:none;-webkit-mask-image:none}
+nav.dock.js-pill .tabs.pill-ink a,nav.dock.js-pill .tabs.pill-ink a.on,nav.dock.js-pill .tabs.pill-ink a.hot{color:var(--ak-on-ink);background:transparent;box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){
+  nav.dock,nav.dock *,nav.dock *::before{transition:none!important;animation:none!important}
+}
+/* a site&#x27;s own motion switch: &lt;html data-ak-motion=&quot;reduce&quot;&gt; */
+html[data-ak-motion=&quot;reduce&quot;] nav.dock,html[data-ak-motion=&quot;reduce&quot;] nav.dock *,html[data-ak-motion=&quot;reduce&quot;] nav.dock *::before{transition:none!important;animation:none!important}</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="mjs" aria-label="dock.mjs" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.0 · dock · MIT · https://alankara.theyashsawarkar.dev
+    A pinned copy: change it in the library (https://github.com/Theyashsawarkar/alankara), release, then `alankara sync`. */
+import &quot;./dock.js&quot;;
+const A = globalThis.Alankara;
+export const dock = A.dock, glide = A.glide, glideTo = A.glideTo, stopGlide = A.stopGlide, frame = A.frame, version = A.version;
+export default A;</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="sync" aria-label="Sync" hidden><pre class="snippet"><code>alankara sync &lt;site-dir&gt; --to assets/alankara --version v0.1.0</code><button class="copy" type="button">Copy</button></pre></div></div>
+  <details class="c-log"><summary>Changelog</summary><ul><li><b>v0.1.0</b> The first dock: the portfolio&#x27;s gliding lens and travelling capsule, Home as a place (the capsule fades there and travels from it), Home&#x27;s current look equal to its hover look, a circular logo, page glides on one-page sites, and setCurrent() for page-transition sites.</li></ul></details>
+</article></div>
+  <p class="g-empty glass" hidden>No component matches that search. <button type="button" class="g-clear">Clear the search</button></p>
+</main>
+<footer class="signoff">
+  <p class="sig">— Yash</p>
+  <p class="note">Thanks for looking. alankara is one of the tools I use every day in Vayu, and it's free and open source: use it on its own, or with the whole desktop.</p>
+  <div class="row">
+    <span class="small">© 2026 · <a href="https://theyashsawarkar.dev/">Yash Sawarkar</a> · part of <a href="https://vayu.theyashsawarkar.dev/">Vayu</a> · MIT licence</span>
+    <nav class="links" aria-label="Project">
+      <a class="fl gh" href="https://github.com/Theyashsawarkar/alankara" aria-label="GitHub"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span class="lb" aria-hidden="true"><span class="t">GitHub</span></span></a>
+      <a class="fl rel" href="https://github.com/Theyashsawarkar/alankara/releases" aria-label="Releases"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.2 7.2a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.2-7.2a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Releases</span></span></a>
+      <a class="fl bug" href="https://github.com/Theyashsawarkar/alankara/issues" aria-label="Report a problem"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6.5V5a4 4 0 0 1 8 0v1.5"/><rect x="6" y="6.5" width="12" height="13" rx="6"/><path d="M12 11v8.5M3 12h3M18 12h3M4 7l2.5 1.5M20 7l-2.5 1.5M4 18l2.5-1.5M20 18l-2.5-1.5"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Report a problem</span></span></a>
+    </nav>
+  </div>
+</footer>
+<nav class="dock" aria-label="Sections">
+  <a class="home" href="index.html#top" aria-label="alankara, to the top"><img src="assets/logo.svg" alt="" width="34" height="34"></a>
+  <div class="tabs">
+    <a href="index.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5Z" fill="currentColor"/></svg><span class="lb">Home</span></a>
+    <a href="guide.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.3 6.2-1.3 9.5.8 3.3-2.1 6.5-2.1 9.5-.8v13c-3-1.3-6.2-1.3-9.5.8-3.3-2.1-6.5-2.1-9.5-.8Z"/><path d="M12 6.3v13"/></svg><span class="lb">Guide</span></a>
+    <a href="changelog.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.2 7.2a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.2-7.2a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg><span class="lb">Changelog</span></a>
+    <a href="adr/index.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M8.5 12.5h7M8.5 16h5"/></svg><span class="lb">Decisions</span></a>
+    <a href="gallery.html" class="on" aria-current="page"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/></svg><span class="lb">Gallery</span></a>
+    <a href="https://github.com/Theyashsawarkar/alankara"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="lb">GitHub</span></a>
+  </div>
+</nav>
+</body>
+</html>
