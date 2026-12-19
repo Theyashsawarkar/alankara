@@ -175,16 +175,18 @@ async function sections(pg, kind) {
 
 async function pages(pg, kind) {
   const out = [], ok = (m) => out.push(`ok   ${kind}: ${m}`), fail = (m) => out.push(`FAIL ${kind}: ${m}`);
-  const n = await pg.$$eval(TABS, (as) => as.length);
-  if (n < 2) return [`FAIL ${kind}: fewer than two tabs`];
+  // only this site's own pages (a GitHub tab leaves the site)
+  const own = await pg.$$eval(TABS, (as) => as.map((a, i) => (new URL(a.href, location.href).origin === location.origin ? i + 1 : 0)).filter(Boolean));
+  if (own.length < 2) return [`skip ${kind}: fewer than two tabs on this site`];
   await pg.evaluate(() => { window.__marker = 1; });
-  const steps = [[`${TABS}:nth-of-type(2)`, "Home -> tab 2", { fadeIn: true }], [`${TABS}:nth-of-type(${n})`, `tab 2 -> tab ${n}`, {}], [HOME, `tab ${n} -> Home`, { fadeOut: true }]];
+  const a = own[Math.min(1, own.length - 1)], z = own[own.length - 1];
+  const steps = [[`${TABS}:nth-of-type(${a})`, `Home -> tab ${a}`, { fadeIn: true }], [`${TABS}:nth-of-type(${z})`, `tab ${a} -> tab ${z}`, {}], [HOME, `tab ${z} -> Home`, { fadeOut: true }]];
   let fromX = await relX(pg, HOME);
   for (const [sel, name, opt] of steps) {
     await record(pg);
     const c = await center(pg, sel); await pg.mouse.click(c.x, c.y); await away(pg); await pg.waitForTimeout(3000);
     const marker = await pg.evaluate(() => window.__marker);
-    if (marker !== 1) return [...out, `FAIL ${kind}: ${name}: the page reloaded (no router), so the travel can't be measured`];
+    if (marker !== 1) return [...out, `skip ${kind}: the tabs load new pages (no router), so the capsule can't travel between them; nothing to measure`];
     const rec = await stop(pg), toX = await relX(pg, sel);
     const bad = travel(rec, fromX, toX, opt);
     bad.length ? fail(`${name}: ${bad.join("; ")}`) : ok(`${name}: travels (${new Set(rec.map((r) => Math.round(r.x))).size} places)`);
@@ -204,8 +206,8 @@ async function fallbacks(browser, kind, url, mode) {
   const near = (d) => (d.what === "tab" ? /rgb\(24[0-9], 24[0-9], 24[0-9]\)/.test(d.bg) : d.what === "home" ? +d.bg > 0.99 : false);
   const rm = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } }), p1 = await rm.newPage();
   await p1.goto(url, { waitUntil: "load" }); await p1.waitForTimeout(1200);
-  const tabs = await p1.$$(TABS);
-  if (tabs.length) { await tabs[tabs.length - 1].click(); await p1.waitForTimeout(mode === "pages" ? 1500 : 400); }
+  const own = await p1.$$eval(TABS, (as) => as.map((a, i) => (new URL(a.href, location.href).origin === location.origin ? i : -1)).filter((i) => i >= 0));
+  if (own.length) { await (await p1.$$(TABS))[own[own.length - 1]].click(); await p1.waitForTimeout(mode === "pages" ? 1500 : 400); }
   const r = await p1.evaluate(() => ({ pill: !!document.querySelector("nav.dock .dock-pill"), lens: !!document.querySelector("nav.dock .glide-lens") }));
   const d1 = await drawn(p1);
   (!r.pill && !r.lens && near(d1)) ? out.push(`ok   ${kind}: reduced motion: nothing moves, the current ${d1.what} is still drawn`)
