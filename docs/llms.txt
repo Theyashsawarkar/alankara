@@ -22,7 +22,7 @@ How an agent should use it:
 
 ## Components
 
-- [Dock](https://alankara.theyashsawarkar.dev/components/dock.html): The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are. Latest v0.1.0; [dock.js](https://alankara.theyashsawarkar.dev/v0.1.0/dock.js), [dock.css](https://alankara.theyashsawarkar.dev/v0.1.0/dock.css), [dock.mjs](https://alankara.theyashsawarkar.dev/v0.1.0/dock.mjs)
+- [Dock](https://alankara.theyashsawarkar.dev/components/dock.html): The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are. Latest v0.1.1; [dock.js](https://alankara.theyashsawarkar.dev/v0.1.1/dock.js), [dock.css](https://alankara.theyashsawarkar.dev/v0.1.1/dock.css), [dock.mjs](https://alankara.theyashsawarkar.dev/v0.1.1/dock.mjs)
 
 ## Optional
 

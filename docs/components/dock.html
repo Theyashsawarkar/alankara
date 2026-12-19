@@ -29,7 +29,7 @@ document.documentElement.classList.add("js");setTimeout(function(){document.docu
   <p class="sub">The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are.</p>
 </header>
 <main class="wrap gallery one"><article class="comp glass" id="dock" aria-labelledby="dock-h" data-name="dock" data-title="Dock" data-purpose="The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are." data-since="0.1.0">
-  <div class="c-head"><h2 id="dock-h">Dock</h2><span class="chip">v0.1.0</span></div>
+  <div class="c-head"><h2 id="dock-h">Dock</h2><span class="chip">v0.1.1</span></div>
   <p class="c-purpose">The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are.</p>
   <div class="c-stage"><iframe title="Dock, live" src="../play/dock.html?mode=sections&tabs=4&label=short&motion=full" data-play="../play/dock.html" loading="lazy"></iframe></div>
   <div class="c-ctrls"><div class="seg" role="radiogroup" aria-label="Mode" data-key="mode"><span class="seg-l" aria-hidden="true">Mode</span><button type="button" role="radio" aria-checked="true" data-value="sections">One page</button><button type="button" role="radio" aria-checked="false" data-value="pages">Pages</button></div><div class="seg" role="radiogroup" aria-label="Tabs" data-key="tabs"><span class="seg-l" aria-hidden="true">Tabs</span><button type="button" role="radio" aria-checked="false" data-value="2">2</button><button type="button" role="radio" aria-checked="true" data-value="4">4</button><button type="button" role="radio" aria-checked="false" data-value="6">6</button></div><div class="seg" role="radiogroup" aria-label="Names" data-key="label"><span class="seg-l" aria-hidden="true">Names</span><button type="button" role="radio" aria-checked="true" data-value="short">Short</button><button type="button" role="radio" aria-checked="false" data-value="long">Long</button></div><div class="seg" role="radiogroup" aria-label="Motion" data-key="motion"><span class="seg-l" aria-hidden="true">Motion</span><button type="button" role="radio" aria-checked="true" data-value="full">Full</button><button type="button" role="radio" aria-checked="false" data-value="reduce">Reduced</button></div></div>
@@ -39,7 +39,7 @@ document.documentElement.classList.add("js");setTimeout(function(){document.docu
     &lt;a href=&quot;/work/&quot;&gt;&lt;svg class=&quot;ic&quot; width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;7&quot; width=&quot;18&quot; height=&quot;13&quot; rx=&quot;3&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;lb&quot;&gt;Work&lt;/span&gt;&lt;/a&gt;
     &lt;a href=&quot;/blog/&quot;&gt;&lt;svg class=&quot;ic&quot; width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 20h4L19 9a3 3 0 0 0-4-4L4 16Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;lb&quot;&gt;Blog&lt;/span&gt;&lt;/a&gt;
   &lt;/div&gt;
-&lt;/nav&gt;</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="js" aria-label="dock.js" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.0 · dock · MIT · https://alankara.theyashsawarkar.dev
+&lt;/nav&gt;</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="js" aria-label="dock.js" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.1 · dock · MIT · https://alankara.theyashsawarkar.dev
     A pinned copy: change it in the library (https://github.com/Theyashsawarkar/alankara), release, then `alankara sync`. */
 /* Alaṅkāra core: what every component shares. One frame clock, the gliding lens and the page glide.
    Framework-free and dependency-free. It runs as a plain script and inside an ES module alike (strict mode, no
@@ -49,7 +49,7 @@ document.documentElement.classList.add("js");setTimeout(function(){document.docu
   const A = (G.Alankara = G.Alankara || {});
   if (A.core) return;
   A.core = true;
-  A.version = &quot;0.1.0&quot;;
+  A.version = &quot;0.1.1&quot;;
 
   const mq = (q) =&gt; typeof matchMedia === &quot;function&quot; &amp;&amp; matchMedia(q).matches;
   /* Reduced motion: the reader&#x27;s setting, or the site&#x27;s own switch (&lt;html data-ak-motion=&quot;reduce&quot;&gt;) */
@@ -213,7 +213,9 @@ document.documentElement.classList.add("js");setTimeout(function(){document.docu
         [&quot;href&quot;, &quot;aria-label&quot;, &quot;aria-current&quot;].forEach((k) =&gt; homeInk.removeAttribute(k)); homeInk.tabIndex = -1;
         pillEl.append(homeInk);
       }
-      nav.prepend(pillEl); nav.classList.add(&quot;js-pill&quot;);
+      // last in the nav, so a site&#x27;s own nav.querySelector(&quot;.tabs&quot;), (&quot;.home&quot;) or (&quot;.brand&quot;) still finds the real ones,
+      // never the copies inside the capsule (it floats above them by its z-index, wherever it sits)
+      nav.append(pillEl); nav.classList.add(&quot;js-pill&quot;);
       kick(600);
       nav.addEventListener(&quot;transitionrun&quot;, () =&gt; kick());
       addEventListener(&quot;resize&quot;, () =&gt; { at = null; kick(300); });
@@ -258,7 +260,7 @@ document.documentElement.classList.add("js");setTimeout(function(){document.docu
     nav.__alankaraDock = api;
     return api;
   };
-})(globalThis);</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="css" aria-label="dock.css" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.0 · dock · MIT · https://alankara.theyashsawarkar.dev
+})(globalThis);</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="css" aria-label="dock.css" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.1 · dock · MIT · https://alankara.theyashsawarkar.dev
     A pinned copy: change it in the library (https://github.com/Theyashsawarkar/alankara), release, then `alankara sync`. */
 /* Alaṅkāra dock: the floating bottom navbar. Load it before the site&#x27;s own stylesheet, so the site can override any
    rule with a selector of the same weight; theme it with the --ak-* properties on nav.dock. Without the script the
@@ -347,13 +349,13 @@ nav.dock.js-pill .tabs.pill-ink a,nav.dock.js-pill .tabs.pill-ink a.on,nav.dock.
   nav.dock,nav.dock *,nav.dock *::before{transition:none!important;animation:none!important}
 }
 /* a site&#x27;s own motion switch: &lt;html data-ak-motion=&quot;reduce&quot;&gt; */
-html[data-ak-motion=&quot;reduce&quot;] nav.dock,html[data-ak-motion=&quot;reduce&quot;] nav.dock *,html[data-ak-motion=&quot;reduce&quot;] nav.dock *::before{transition:none!important;animation:none!important}</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="mjs" aria-label="dock.mjs" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.0 · dock · MIT · https://alankara.theyashsawarkar.dev
+html[data-ak-motion=&quot;reduce&quot;] nav.dock,html[data-ak-motion=&quot;reduce&quot;] nav.dock *,html[data-ak-motion=&quot;reduce&quot;] nav.dock *::before{transition:none!important;animation:none!important}</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="mjs" aria-label="dock.mjs" hidden><pre class="snippet"><code>/*! Alaṅkāra v0.1.1 · dock · MIT · https://alankara.theyashsawarkar.dev
     A pinned copy: change it in the library (https://github.com/Theyashsawarkar/alankara), release, then `alankara sync`. */
 import &quot;./dock.js&quot;;
 const A = globalThis.Alankara;
 export const dock = A.dock, glide = A.glide, glideTo = A.glideTo, stopGlide = A.stopGlide, frame = A.frame, version = A.version;
-export default A;</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="sync" aria-label="Sync" hidden><pre class="snippet"><code>alankara sync &lt;site-dir&gt; --to assets/alankara --version v0.1.0</code><button class="copy" type="button">Copy</button></pre></div></div>
-  <details class="c-log"><summary>Changelog</summary><ul><li><b>v0.1.0</b> The first dock: the portfolio&#x27;s gliding lens and travelling capsule, Home as a place (the capsule fades there and travels from it), Home&#x27;s current look equal to its hover look, a circular logo, page glides on one-page sites, and setCurrent() for page-transition sites.</li></ul></details>
+export default A;</code><button class="copy" type="button">Copy</button></pre></div><div class="c-panel" role="tabpanel" data-panel="sync" aria-label="Sync" hidden><pre class="snippet"><code>alankara sync &lt;site-dir&gt; --to assets/alankara --version v0.1.1</code><button class="copy" type="button">Copy</button></pre></div></div>
+  <details class="c-log"><summary>Changelog</summary><ul><li><b>v0.1.1</b> The capsule is the nav&#x27;s last child, so a site&#x27;s own nav.querySelector(&quot;.brand&quot;) or (&quot;.tabs&quot;) finds the real home link and tab row, never their copies inside the capsule.</li><li><b>v0.1.0</b> The first dock: the portfolio&#x27;s gliding lens and travelling capsule, Home as a place (the capsule fades there and travels from it), Home&#x27;s current look equal to its hover look, a circular logo, page glides on one-page sites, and setCurrent() for page-transition sites.</li></ul></details>
 </article>
 <section class="c-doc glass prose">
   <h2>Markup</h2><p><code>nav.dock</code> holds, in this order, the home link and one <code>.tabs</code> row of links. Each tab is an <code>a</code> with an icon (<code>.ic</code>, an inline SVG, 18 px) and its name (<code>.lb</code>). The place you're on carries <code>class=&quot;on&quot;</code> in the HTML (the server knows it), so it's right before the script runs and without it.</p>
