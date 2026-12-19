@@ -1,0 +1,43 @@
+# The project website (docs/): built by scripts/build-site.py (the family's shared builder)
+name = "alankara"
+sanskrit = "अलंकार"
+meaning = "ornament"
+tagline = "Our own UI/UX components, framework-free: plain JS and CSS that move like water, copied into each site as a pinned release."
+color = "yellow"
+kind = "a component library"
+logo = "assets/logo.svg"
+shloka = "काव्यशोभाकरान् धर्मानलंकारान् प्रचक्षते ।\nते चाद्यापि विकल्प्यन्ते कस्तान् कार्त्स्न्येन वक्ष्यति ॥"
+shloka_meaning = "The qualities that make poetry beautiful are called ornaments. They are still being devised today: who could describe them all?"
+shloka_source = "Daṇḍin, Kāvyādarśa 2.1"
+# the gallery, components.json, llms.txt and each release's files
+generate = "alankara.site:files"
+
+lead = "Components that feel made, not generated."
+more = "Alaṅkāra holds the interface pieces every one of our sites shares, starting with the dock: the floating navbar whose lens glides under your pointer and whose capsule travels to where you are. Plain JS and CSS, no framework, no dependencies, the same in every browser. Agents can fetch them, and propose new ones, over MCP."
+why_title = "Ornaments, not a framework"
+why_text = "Each component is one JS file and one CSS file your site copies in and keeps."
+
+install_kosha = "git clone https://github.com/Theyashsawarkar/alankara && alankara/bin/alankara sync <your-site>"
+install_text = "Clone the library once, then copy a released version into each site you build."
+install_does = ["Copies one release's files into your site (`assets/alankara/`)", "Stamps the copy with its version and checksums", "`alankara sync <site> --check` keeps CI honest"]
+
+[[ideas]]
+title = "Framework-Free"
+text = "Plain JS and CSS: any site, any stack, no build step."
+icon = "layers"
+
+[[ideas]]
+title = "Pinned Copies"
+text = "Each site keeps one release, checked in CI. No CDN."
+icon = "shield"
+
+[[ideas]]
+title = "For Agents Too"
+text = "An MCP server and a catalogue: fetch, or propose."
+icon = "agent"
+
+[[tabs]]
+label = "Gallery"
+href = "gallery.html"
+icon = "look"
+key = "gallery"

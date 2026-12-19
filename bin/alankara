@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""alankara: Alaṅkāra's command (build, sync, check, mcp). See `alankara --help`."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from alankara.cli import main  # noqa: E402
+
+sys.exit(main())

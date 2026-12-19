@@ -1,0 +1,15 @@
+# Alaṅkāra's remote MCP (streamable HTTP). Not deployed: deploying it is the user's call (README.md).
+# Secrets are never here: `wrangler secret put PROPOSE_TOKEN` and `wrangler secret put GITHUB_TOKEN`.
+name = "alankara-mcp"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+CATALOGUE_URL = "https://alankara.theyashsawarkar.dev/components.json"
+REPO = "Theyashsawarkar/alankara"
+BASE_BRANCH = "main"
+
+# To serve it at https://alankara-mcp.theyashsawarkar.dev (the address llms.txt names), uncomment once the
+# theyashsawarkar.dev zone is on this Cloudflare account:
+# routes = [{ pattern = "alankara-mcp.theyashsawarkar.dev", custom_domain = true }]

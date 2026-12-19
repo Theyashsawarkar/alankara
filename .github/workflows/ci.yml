@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the release tags
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compile
+        run: python -m py_compile alankara/*.py bin/alankara tests/*.py scripts/*.py
+      - name: dist/ matches components/
+        run: bin/alankara build --check
+      - name: Tests (made-up data, standard library only)
+        run: python -m unittest discover -s tests -v
+      - name: The remote MCP's handler
+        run: node --test tests/worker.test.mjs
+      - name: The version is in the changelog
+        run: |
+          v=$(python -c "import alankara; print(alankara.VERSION)")
+          grep -q "^## v$v " CHANGELOG.md

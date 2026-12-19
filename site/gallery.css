@@ -1,0 +1,47 @@
+/* Alaṅkāra's gallery: every component live, with its switches, its code and its changes. Built on the family's page
+   (home.css): graphite glass, very round, near-white where you are, colour only for meaning. */
+.gallery{margin-top:44px;padding-bottom:140px;display:grid;gap:22px}
+.g-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px;border-radius:999px;position:sticky;top:14px;z-index:5}
+.g-tools input{flex:1 1 220px;min-width:0;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--rim);background:#060607;color:var(--ink);font:400 15px var(--sans);outline:none;
+  transition:border-color .8s var(--fluid)}
+.g-tools input:focus-visible{border-color:rgba(244,244,242,.5);outline:none}
+.g-tools input::placeholder{color:var(--ink3)}
+.g-sort{display:flex;align-items:center;gap:8px;color:var(--ink3);font-size:13.5px;padding-left:6px}
+.g-sort select{height:44px;padding:0 38px 0 18px;border-radius:999px;border:1px solid var(--rim);color:var(--ink);font:500 14px var(--sans);cursor:pointer;-webkit-appearance:none;appearance:none;
+  background:#060607 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f4f4f2' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+.g-count{color:var(--ink3);font-size:13.5px;padding:0 14px 0 4px;margin-left:auto}
+.g-empty{padding:22px 26px;border-radius:28px;color:var(--ink2)}
+.g-empty button{margin-left:8px;height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--rim);background:var(--glass2);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.g-list{display:grid;gap:22px}
+
+.comp{border-radius:var(--r-card);padding:24px;display:grid;gap:16px;min-width:0}
+.c-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.c-head h2{margin:0;font:500 26px/1.15 var(--sans);letter-spacing:-.02em}
+.c-head h2 a{text-decoration:none}
+.c-head h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:500 12.5px var(--mono);color:var(--green);background:rgba(142,226,166,.1);border:1px solid rgba(142,226,166,.25)}
+.chip.wait{color:var(--yellow);background:rgba(243,212,127,.1);border-color:rgba(243,212,127,.25)}
+.c-purpose{color:var(--ink2);max-width:65ch}
+.c-stage{border-radius:22px;overflow:hidden;border:1px solid var(--rim);background:#000}
+.c-stage iframe{display:block;width:100%;height:400px;border:0;background:#000;border-radius:22px}
+.c-ctrls{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#060607;border:1px solid var(--rim)}
+.seg-l{font-size:12.5px;color:var(--ink3);padding:0 10px 0 12px}
+.seg button,.c-tabs button{height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font:500 13.5px var(--sans);cursor:pointer;
+  transition:background-color .8s var(--fluid),color .8s var(--fluid)}
+.seg button:hover,.c-tabs button:hover{background:var(--glass-hi);color:var(--ink)}
+.seg button[aria-checked="true"],.c-tabs button[aria-selected="true"]{background:#f4f4f2;color:#0b0b0d}
+.c-tabs{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:999px;background:#060607;border:1px solid var(--rim)}
+.c-panel .snippet{display:block;position:relative;margin:12px 0 0;padding:18px 20px;border-radius:22px;max-height:380px;overflow:auto;scrollbar-width:thin}
+.c-panel .snippet code{display:block;white-space:pre;overflow:visible;font-size:13px;line-height:1.55;-webkit-user-select:text;user-select:text}
+.c-panel .snippet code::before{content:none}
+.c-panel[data-panel="sync"] .snippet code::before{content:"$ ";color:var(--peach)}
+.c-panel .snippet .copy{position:sticky;float:right;top:0;height:38px;padding:0 18px;margin:-6px -6px 0 12px}
+.c-log{border-radius:22px;border:1px solid var(--rim);padding:4px 18px;background:#060607}
+.c-log summary{cursor:pointer;padding:10px 0;color:var(--ink2);border-radius:999px}
+.c-log ul{margin:0 0 12px;padding-left:18px;color:var(--ink2)}
+.c-log b{color:var(--ink);font-family:var(--mono);font-weight:500;margin-right:6px}
+.gallery.one .c-doc{border-radius:var(--r-card);padding:8px 28px 24px}
+.gallery.one .c-doc h2{font:500 22px var(--sans);margin:26px 0 10px}
+@media (max-width:700px){.comp{padding:16px}.c-stage iframe{height:360px}.g-tools{border-radius:28px}.g-count{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.seg button,.c-tabs button,.g-tools input{transition:none}}

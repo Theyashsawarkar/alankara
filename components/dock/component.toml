@@ -1,0 +1,143 @@
+# The dock's description: the one source for `alankara mcp`, the site's components.json and llms.txt, and the README.
+name = "dock"
+title = "Dock"
+purpose = "The floating bottom navbar: icon tabs whose names open on hover, a tinted glass lens that glides under the pointer, and a near-white capsule that travels to where you are."
+since = "0.1.0"
+# the files a site loads (from dist/, copied into the site by `alankara sync`)
+files = ["dock.js", "dock.css", "dock.mjs"]
+# the page the gallery shows live (components/<name>/play.html; it reads the controls below from its URL)
+play = "play.html"
+
+# the smallest complete markup (the gallery's Markup tab)
+markup = """
+<nav class="dock" aria-label="Pages">
+  <a class="home on" href="/" aria-label="Site name, home"><img src="/logo.svg" alt="" width="34" height="34"></a>
+  <div class="tabs">
+    <a href="/work/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/></svg><span class="lb">Work</span></a>
+    <a href="/blog/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20h4L19 9a3 3 0 0 0-4-4L4 16Z"/></svg><span class="lb">Blog</span></a>
+  </div>
+</nav>
+"""
+
+contract = """
+`nav.dock` holds, in this order, the home link and one `.tabs` row of links. Each tab is an `a` with an icon
+(`.ic`, an inline SVG, 18 px) and its name (`.lb`). The place you're on carries `class="on"` in the HTML (the server
+knows it), so it's right before the script runs and without it.
+
+```html
+<nav class="dock" aria-label="Pages">
+  <a class="home on" href="/" aria-label="Site name, home"><img src="/logo.svg" alt="" width="34" height="34"></a>
+  <div class="tabs">
+    <a href="/work/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">...</svg><span class="lb">Work</span></a>
+    <a href="/blog/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">...</svg><span class="lb">Blog</span></a>
+  </div>
+</nav>
+```
+
+- The home link may use another class (pass `home: ".brand"`); the script adds `ak-home` to it.
+- The logo is drawn as a circle whatever its shape.
+- One-page sites (`mode: "sections"`): tabs are `#id` links to sections of the page; Home links to `#top` (or
+  `index.html#top`, the same page) and is current at the top of the page.
+- Multi-page sites (`mode: "pages"`): tabs are page links; your router calls `setCurrent()` when it changes page.
+- Don't add `.dock-pill`, `.pill-ink`, `.home-ink` or `.glide-lens` yourself: the script makes them.
+"""
+
+usage = """
+```html
+<link rel="stylesheet" href="/assets/alankara/dock.css">   <!-- before the site's own stylesheet -->
+<script src="/assets/alankara/dock.js" defer></script>
+<script>addEventListener("DOMContentLoaded", () => Alankara.dock(document.querySelector("nav.dock"), { mode: "sections" }))</script>
+```
+
+As an ES module (a site with a router, mode "pages"):
+
+```js
+import { dock } from "/assets/alankara/dock.mjs";
+const nav = dock(document.querySelector("nav.dock"), { mode: "pages", home: ".brand" });
+// when your router moves to another page:
+nav.setCurrent(nav.itemFor(url.pathname));   // the capsule sets off at once, while the page changes
+```
+"""
+
+api = """
+`Alankara.dock(nav, options)` returns `{ el, mode, setCurrent(el), current(), itemFor(path), refresh() }`, or null
+when `nav` isn't there. Calling it twice on one nav returns the same object.
+
+Options: `mode` "sections" (default) or "pages"; `home` the home link's selector (".home"); `tabs` the tabs'
+selector (".tabs a"); `lens` false to turn the gliding lens off; `spyAt` where on the screen a section becomes
+current (0.4 of its height); `offset` the gap kept above a section a click glides to, when it has no
+scroll-margin-top (32 px).
+
+- `setCurrent(el)`: el is a tab, the home link, or null. Marks it `.on` with `aria-current` ("page" in pages mode)
+  and the capsule travels there from where it was.
+- `itemFor(path)`: the home link or tab whose href has that path (`/` and `/index.html` are the same), or null.
+- `refresh()`: measure the names again and settle the capsule (after you change the tabs or their text).
+
+Also on `Alankara`: `glide(host, items, {pill, colour})` (the lens, for your own button groups), `glideTo(y, done)`
+(the page glide), `stopGlide()`, `frame(fn)`, `version`.
+"""
+
+accessibility = """
+- The dock is a `nav` with an `aria-label`; the home link needs an `aria-label` (its logo is `alt=""`).
+- Every tab keeps its name in the DOM (`.lb`), so screen readers read it even while it's closed.
+- The current place gets `aria-current` ("page" in pages mode, "true" for a section).
+- Keyboard: tabs are ordinary links; a focused tab opens its name (`:focus-visible`), like hover.
+- The capsule, its dark copies and the lens are `aria-hidden` and can't be focused or clicked.
+- Touch screens and coarse pointers get no lens (there's no hover); the capsule still travels.
+"""
+
+reduced_motion = """
+With `prefers-reduced-motion: reduce` nothing moves: no lens, no travelling capsule (the current tab is drawn
+near-white by CSS instead), names open without a transition, and a click jumps to its section. Everything still
+works.
+"""
+
+no_script = """
+Without the script the dock is still complete: the tab marked `.on` in the HTML is a near-white tab with its name
+open, Home marked `.on` wears its glass, hovered tabs open their names, and the links work.
+"""
+
+[theming]
+"--ak-curve" = "the curve of every move and colour (cubic-bezier(.65,0,.35,1))"
+"--ak-t" = "how long a move takes (1s)"
+"--ak-t-colour" = "how long a colour change takes (.8s)"
+"--ak-ink" = "the capsule's colour, and a hovered name (#f4f4f2)"
+"--ak-ink-dim" = "a tab at rest (rgba(244,244,242,.72))"
+"--ak-on-ink" = "a name on the capsule (#0b0b0d)"
+"--ak-lens" = "the lens's tint, and Home's glass when it's current (#f4f4f2)"
+"--ak-hover" = "a hovered tab's background without the script (rgba(244,244,242,.08))"
+"--ak-surface" = "the dock's background (rgba(24,25,29,.9))"
+"--ak-rim" = "its 1 px edge (rgba(255,255,255,.09))"
+"--ak-blur" = "the blur behind it (28px)"
+"--ak-shadow" = "its shadow and lit top edge"
+"--ak-size" = "a tab's height and Home's size (44px)"
+"--ak-logo" = "the logo's size (34px)"
+"--ak-bottom" = "its distance from the bottom of the screen (18px)"
+"--ak-z" = "its z-index (60)"
+
+# the gallery's switches: each becomes a URL parameter of play.html
+[[controls]]
+key = "mode"
+label = "Mode"
+options = [["sections", "One page"], ["pages", "Pages"]]
+
+[[controls]]
+key = "tabs"
+label = "Tabs"
+options = [["2", "2"], ["4", "4"], ["6", "6"]]
+default = "4"
+
+[[controls]]
+key = "label"
+label = "Names"
+options = [["short", "Short"], ["long", "Long"]]
+
+[[controls]]
+key = "motion"
+label = "Motion"
+options = [["full", "Full"], ["reduce", "Reduced"]]
+
+# what changed, per release (the gallery shows it)
+[[changes]]
+version = "v0.1.0"
+text = "The first dock: the portfolio's gliding lens and travelling capsule, Home as a place (the capsule fades there and travels from it), Home's current look equal to its hover look, a circular logo, page glides on one-page sites, and setCurrent() for page-transition sites."
